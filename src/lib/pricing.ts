@@ -87,6 +87,12 @@ export function hitungTanggalKembali(
   return { tanggal: result, jam: jamAmbil };
 }
 
+// "YYYY-MM-DD" menurut jam setempat. Jangan pakai toISOString(): di WIB hasilnya mundur sehari.
+export function tanggalISO(date: Date): string {
+  const dua = (n: number) => String(n).padStart(2, "0");
+  return `${String(date.getFullYear()).padStart(4, "0")}-${dua(date.getMonth() + 1)}-${dua(date.getDate())}`;
+}
+
 export function isWeekday(date: Date): boolean {
   const day = date.getDay();
   return day !== 0 && day !== 6;
@@ -135,6 +141,7 @@ export function buatPesanWA(data: {
   total: number;
   metodeBayar?: "full" | "dp";
   dpBayar?: number;
+  tersimpan?: boolean;
 }): string {
   const isDP = data.metodeBayar === "dp" && data.dpBayar !== undefined;
   const bayarLine = isDP
@@ -149,6 +156,8 @@ Durasi    : ${data.durasi} hari
 Tgl ambil : ${data.tanggalAmbil} pukul ${data.jamAmbil} WIB
 ${bayarLine}
 
-(Lampirkan screenshot bukti transfer${isDP ? " DP" : ""})`;
+(Lampirkan screenshot bukti transfer${isDP ? " DP" : ""})${
+    data.tersimpan === false ? "\n\nCatatan: order ini belum masuk sistem, mohon dicatat manual." : ""
+  }`;
   return encodeURIComponent(msg);
 }

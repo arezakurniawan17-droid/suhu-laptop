@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import Navbar from "@/components/Navbar";
-import { formatRupiah, formatTanggalShort, WA_NUMBER, buatPesanWA, KATEGORI_INFO, normalisasiKategori, JAMINAN_OPTIONS } from "@/lib/pricing";
+import { formatRupiah, formatTanggalShort, WA_NUMBER, buatPesanWA, KATEGORI_INFO, normalisasiKategori, tanggalISO, JAMINAN_OPTIONS } from "@/lib/pricing";
 import type { Kategori } from "@/lib/pricing";
 import { CheckCircle, Download, MessageCircle, CreditCard, ArrowLeft, Laptop } from "lucide-react";
 
@@ -168,7 +168,7 @@ export default function InvoicePage() {
         doc.text("Penyewa", margin, y);
       }
 
-      const filename = `SuhuLaptop_${order.nama.replace(/\s+/g, "_")}_${tanggalAmbil.toISOString().split("T")[0]}.pdf`;
+      const filename = `SuhuLaptop_${order.nama.replace(/\s+/g, "_")}_${tanggalISO(tanggalAmbil)}.pdf`;
       doc.save(filename);
     } catch (err) {
       console.error("PDF error:", err);

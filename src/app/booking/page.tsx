@@ -2,12 +2,12 @@
 
 import { Suspense, useState, useRef, useEffect, useCallback } from "react";
 import Link from "next/link";
-import { useRouter, useSearchParams } from "next/navigation";
+import { useSearchParams } from "next/navigation";
 import { supabase } from "@/lib/supabase";
 import Navbar from "@/components/Navbar";
 import {
   KATEGORI_INFO, KATEGORI_LIST, DURASI_OPTIONS, JAM_OPTIONS, hitungHarga, formatRupiah,
-  formatTanggal, formatTanggalShort, hitungTanggalKembali, isWeekday, JAMINAN_OPTIONS,
+  formatTanggal, formatTanggalShort, hitungTanggalKembali, isWeekday, tanggalISO, JAMINAN_OPTIONS,
   WA_NUMBER, OUTLET_AREA, buatPesanWA
 } from "@/lib/pricing";
 import type { Kategori } from "@/lib/pricing";
@@ -177,14 +177,24 @@ function Step2({ data, setData }: { data: BookingData; setData: (d: BookingData)
     minDate.setDate(minDate.getDate() + 1);
   }
 
-  const minDateStr = minDate.toISOString().split("T")[0];
+  const minDateStr = tanggalISO(minDate);
+  // Teks di kolom tanggal disimpan terpisah, karena selama diketik nilainya bisa kosong atau belum lengkap.
+  const [teksTanggal, setTeksTanggal] = useState(data.tanggalAmbil ? tanggalISO(data.tanggalAmbil) : "");
+  const [errorTanggal, setErrorTanggal] = useState("");
 
   const handleDateChange = (val: string) => {
+    setTeksTanggal(val);
     const d = new Date(val + "T00:00:00");
-    if (!isWeekday(d)) {
-      return;
-    }
-    setData({ ...data, tanggalAmbil: d });
+    const lengkap = !Number.isNaN(d.getTime()) && d.getFullYear() >= 1000;
+    const error = !lengkap
+      ? ""
+      : val < minDateStr
+      ? `Tanggal paling cepat ${formatTanggalShort(minDate)}.`
+      : !isWeekday(d)
+      ? "Sabtu dan Minggu outlet tutup. Pilih Senin–Jumat."
+      : "";
+    setErrorTanggal(error);
+    setData({ ...data, tanggalAmbil: lengkap && !error ? d : null });
   };
 
   const tanggalKembali = data.tanggalAmbil && data.jamAmbil && data.durasi
@@ -209,17 +219,18 @@ function Step2({ data, setData }: { data: BookingData; setData: (d: BookingData)
         <input
           type="date"
           min={minDateStr}
-          value={data.tanggalAmbil ? data.tanggalAmbil.toISOString().split("T")[0] : ""}
+          value={teksTanggal}
+          aria-label="Tanggal ambil"
           onChange={(e) => handleDateChange(e.target.value)}
           className="w-full border-2 border-purple-200 rounded-xl px-4 py-3 text-purple-900 focus:outline-none focus:border-purple-500 bg-white font-medium cursor-pointer"
         />
         <p className="text-xs text-purple-400">
           Hanya Senin–Jumat. Minimal H+1 dari hari ini.
         </p>
-        {data.tanggalAmbil && !isWeekday(data.tanggalAmbil) && (
+        {errorTanggal && (
           <div className="flex items-center gap-2 text-red-600 text-xs bg-red-50 p-3 rounded-xl">
             <AlertCircle className="w-4 h-4 flex-shrink-0" />
-            Hari libur/akhir pekan tidak tersedia. Pilih Senin–Jumat.
+            {errorTanggal}
           </div>
         )}
       </div>
@@ -780,8 +791,10 @@ function Step5({ data, setData }: { data: BookingData; setData: (d: BookingData)
 
 // ── STEP 6: Invoice ────────────────────────────────────────────
 function Step6({ data }: { data: BookingData }) {
-  const router = useRouter();
   const [loading, setLoading] = useState(false);
+  const [gagalSimpan, setGagalSimpan] = useState(false);
+  const [orderId] = useState(() => crypto.randomUUID());
+  const tersimpan = useRef(false);
 
   if (!data.kategori || !data.tanggalAmbil) return null;
 
@@ -792,57 +805,64 @@ function Step6({ data }: { data: BookingData }) {
   const bayarSekarang = isDP ? dp : total;
   const tanggalKembali = hitungTanggalKembali(data.tanggalAmbil, data.jamAmbil, data.durasi);
 
-  const handleSaveAndWA = async () => {
-    setLoading(true);
+  const simpanOrder = async (): Promise<boolean> => {
+    if (tersimpan.current) return true;
+    // ID dibuat di sini karena pengunjung tidak punya izin membaca tabel orders.
+    const order = {
+      id: orderId,
+      nama: data.nama,
+      no_hp: data.noHp,
+      username_ig: data.usernameIg,
+      profesi: data.profesi,
+      nama_instansi: data.namaInstansi,
+      alamat: data.alamat,
+      no_hp_darurat: data.noHpDarurat,
+      kategori: data.kategori,
+      tanggal_ambil: tanggalISO(data.tanggalAmbil!),
+      jam_ambil: data.jamAmbil + ":00",
+      durasi_hari: data.durasi,
+      tanggal_kembali: tanggalISO(tanggalKembali.tanggal),
+      jam_kembali: tanggalKembali.jam + ":00",
+      jaminan: data.jaminan,
+      total_bayar: total,
+      status: "pending",
+      ttd_base64: data.ttdBase64 || null,
+    };
     try {
-      const tanggalKembaliObj = hitungTanggalKembali(data.tanggalAmbil!, data.jamAmbil, data.durasi);
-
-      const { data: inserted, error } = await supabase.from("orders").insert({
-        nama: data.nama,
-        no_hp: data.noHp,
-        username_ig: data.usernameIg,
-        profesi: data.profesi,
-        nama_instansi: data.namaInstansi,
-        alamat: data.alamat,
-        no_hp_darurat: data.noHpDarurat,
-        kategori: data.kategori,
-        tanggal_ambil: data.tanggalAmbil!.toISOString().split("T")[0],
-        jam_ambil: data.jamAmbil + ":00",
-        durasi_hari: data.durasi,
-        tanggal_kembali: tanggalKembaliObj.tanggal.toISOString().split("T")[0],
-        jam_kembali: tanggalKembaliObj.jam + ":00",
-        jaminan: data.jaminan,
-        total_bayar: total,
-        metode_bayar: data.metodeBayar,
-        dp_bayar: isDP ? dp : null,
-        status: "pending",
-        ttd_base64: data.ttdBase64 || null,
-      }).select("id").single();
-
-      if (error) throw error;
-
-      // Also cache locally for invoice page
-      const orderDraft = {
-        id: inserted.id,
-        ...data,
-        tanggalAmbil: data.tanggalAmbil?.toISOString(),
-        total,
-        createdAt: new Date().toISOString(),
-      };
-      localStorage.setItem("suhu_order_draft", JSON.stringify(orderDraft));
+      let { error } = await supabase
+        .from("orders")
+        .insert({ ...order, metode_bayar: data.metodeBayar, dp_bayar: isDP ? dp : null });
+      // PGRST204: kolom metode_bayar/dp_bayar belum ada di database. Order tetap harus masuk.
+      if (error?.code === "PGRST204") ({ error } = await supabase.from("orders").insert(order));
+      // 23505: ID sudah ada, berarti percobaan sebelumnya sebenarnya berhasil.
+      if (error && error.code !== "23505") throw error;
+      tersimpan.current = true;
     } catch (err) {
       console.error("Save order error:", err);
-      // Fallback: still save locally so user isn't stuck
+    }
+    return tersimpan.current;
+  };
+
+  const handleSaveAndWA = async () => {
+    setLoading(true);
+    // Dibuka sebelum menunggu server, supaya tidak diblokir sebagai popup.
+    const tab = window.open("", "_blank");
+    const berhasil = await simpanOrder();
+    setGagalSimpan(!berhasil);
+
+    try {
       localStorage.setItem("suhu_order_draft", JSON.stringify({
         ...data,
-        tanggalAmbil: data.tanggalAmbil?.toISOString(),
+        id: orderId,
+        tanggalAmbil: data.tanggalAmbil!.toISOString(),
         total,
-        id: `SL-${Date.now()}`,
         createdAt: new Date().toISOString(),
       }));
+    } catch {
+      // Penyimpanan browser penuh atau dimatikan: tidak menghalangi order.
     }
 
-    const pesanWA = buatPesanWA({
+    const url = `https://wa.me/${WA_NUMBER}?text=${buatPesanWA({
       nama: data.nama,
       kategori: info.label,
       durasi: data.durasi,
@@ -851,9 +871,10 @@ function Step6({ data }: { data: BookingData }) {
       total,
       metodeBayar: data.metodeBayar,
       dpBayar: isDP ? dp : undefined,
-    });
-
-    window.open(`https://wa.me/${WA_NUMBER}?text=${pesanWA}`, "_blank");
+      tersimpan: berhasil,
+    })}`;
+    if (tab) tab.location.href = url;
+    else window.location.href = url;
     setLoading(false);
   };
 
@@ -1029,7 +1050,7 @@ function Step6({ data }: { data: BookingData }) {
       doc.setFont("helvetica", "normal");
       doc.text("Penyewa", margin, y);
 
-      const filename = `SuhuLaptop_${data.nama.replace(/\s+/g, "_")}_${data.tanggalAmbil?.toISOString().split("T")[0]}.pdf`;
+      const filename = `SuhuLaptop_${data.nama.replace(/\s+/g, "_")}_${tanggalISO(data.tanggalAmbil!)}.pdf`;
       doc.save(filename);
     } catch (err) {
       console.error("PDF error:", err);
@@ -1051,7 +1072,7 @@ function Step6({ data }: { data: BookingData }) {
       <div className="bg-white border-2 border-purple-200 rounded-2xl overflow-hidden">
         <div className="bg-gradient-to-r from-purple-700 to-purple-900 px-5 py-4 text-white">
           <p className="text-purple-200 text-xs">Nomor Order</p>
-          <p className="font-mono font-bold text-sm">SL-{Date.now().toString().slice(-8)}</p>
+          <p className="font-mono font-bold text-sm">SL-{orderId.slice(0, 8).toUpperCase()}</p>
         </div>
         <div className="p-5 flex flex-col gap-3">
           <div className="flex justify-between text-sm">
@@ -1136,6 +1157,13 @@ function Step6({ data }: { data: BookingData }) {
           Konfirmasi via WhatsApp
         </button>
       </div>
+
+      {gagalSimpan && (
+        <div role="alert" className="flex items-start gap-2 rounded-2xl border border-red-200 bg-red-50 p-4 text-sm text-red-700">
+          <AlertCircle className="mt-0.5 h-4 w-4 flex-shrink-0" />
+          <p>Order belum masuk ke sistem kami. Pesan WhatsApp-nya tetap kirim ya, admin akan mencatat ordermu manual.</p>
+        </div>
+      )}
 
       <div className="bg-amber-50 border border-amber-200 rounded-2xl p-4">
         <p className="text-amber-700 text-xs leading-relaxed text-center">

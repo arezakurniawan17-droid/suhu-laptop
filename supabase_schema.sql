@@ -28,6 +28,10 @@ CREATE TABLE IF NOT EXISTS orders (
   returned_at     timestamptz
 );
 
+-- Metode bayar & DP (aman dijalankan ulang di database lama)
+ALTER TABLE orders ADD COLUMN IF NOT EXISTS metode_bayar text NOT NULL DEFAULT 'full';  -- full | dp
+ALTER TABLE orders ADD COLUMN IF NOT EXISTS dp_bayar int;
+
 -- 2. Tabel Blacklist
 CREATE TABLE IF NOT EXISTS blacklist (
   id         uuid PRIMARY KEY DEFAULT gen_random_uuid(),
