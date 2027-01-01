@@ -1,8 +1,8 @@
 "use client";
 
-import { useState, useRef, useEffect, useCallback } from "react";
+import { Suspense, useState, useRef, useEffect, useCallback } from "react";
 import Link from "next/link";
-import { useRouter } from "next/navigation";
+import { useRouter, useSearchParams } from "next/navigation";
 import { supabase } from "@/lib/supabase";
 import Navbar from "@/components/Navbar";
 import {
@@ -1149,12 +1149,24 @@ function Step6({ data }: { data: BookingData }) {
 
 // ── Main Booking Page ─────────────────────────────────────────
 export default function BookingPage() {
+  return (
+    <Suspense fallback={<Navbar />}>
+      <BookingForm />
+    </Suspense>
+  );
+}
+
+function BookingForm() {
+  // Pilihan dari halaman depan: /booking?paket=starter&durasi=3
+  const params = useSearchParams();
+  const paketAwal = KATEGORI_LIST.find((k) => k === params.get("paket") && KATEGORI_INFO[k].tersedia) ?? null;
+  const durasiAwal = DURASI_OPTIONS.find((d) => String(d) === params.get("durasi")) ?? 1;
   const [step, setStep] = useState(0);
   const [data, setData] = useState<BookingData>({
-    kategori: null,
+    kategori: paketAwal,
     tanggalAmbil: null,
     jamAmbil: "",
-    durasi: 1,
+    durasi: durasiAwal,
     nama: "",
     noHp: "",
     usernameIg: "",

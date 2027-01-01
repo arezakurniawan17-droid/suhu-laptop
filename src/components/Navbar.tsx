@@ -2,93 +2,64 @@
 
 import Link from "next/link";
 import Image from "next/image";
-import { useState, useEffect } from "react";
+import { useState } from "react";
+import { Menu, X } from "lucide-react";
 import { WA_NUMBER } from "@/lib/pricing";
-import { Menu, X, MessageCircle } from "lucide-react";
+
+const LINKS = [
+  { href: "/#paket", label: "Paket & harga" },
+  { href: "/#cara-sewa", label: "Cara sewa" },
+  { href: "/#testimoni", label: "Testimoni" },
+  { href: "/#faq", label: "FAQ" },
+];
 
 export default function Navbar() {
-  const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
 
-  useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 20);
-    window.addEventListener("scroll", onScroll);
-    return () => window.removeEventListener("scroll", onScroll);
-  }, []);
-
   return (
-    <nav
-      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
-        scrolled
-          ? "bg-white/90 backdrop-blur-md shadow-lg shadow-purple-100/50 border-b border-purple-100"
-          : "bg-white shadow-sm border-b border-purple-100"
-      }`}
-    >
-      <div className="max-w-6xl mx-auto px-4 sm:px-6">
-        <div className="flex items-center justify-between h-14">
-          {/* Logo */}
-          <Link href="/" className="flex items-center gap-2.5 cursor-pointer">
-            <Image src="/logo.jpg" alt="Suhu Laptop" width={36} height={36} className="h-9 w-9 object-cover rounded-xl" priority />
-            <div className="flex flex-col justify-center">
-              <span className="font-extrabold text-base text-purple-900 leading-tight tracking-tight">Suhu Laptop</span>
-              <span className="text-[10px] text-purple-400 font-semibold leading-tight tracking-wider uppercase">Sewa Tanpa Ribet</span>
-            </div>
+    <nav className="fixed inset-x-0 top-0 z-50 border-b border-purple-100 bg-white text-purple-950">
+      <div className="mx-auto flex h-16 max-w-[75rem] items-center justify-between px-4 sm:px-6">
+        <Link href="/" className="flex items-center gap-2.5">
+          <Image src="/logo.jpg" alt="" width={36} height={36} className="h-9 w-9 rounded-xl" loading="eager" />
+          <span className="font-heading text-xl font-bold tracking-tight">Suhu Laptop</span>
+        </Link>
+
+        <div className="hidden items-center gap-7 text-sm font-medium md:flex">
+          {LINKS.map((l) => (
+            <Link key={l.href} href={l.href} className="transition-colors hover:text-purple-600">{l.label}</Link>
+          ))}
+          <a href={`https://wa.me/${WA_NUMBER}`} target="_blank" rel="noopener noreferrer" className="transition-colors hover:text-purple-600">
+            WA admin
+          </a>
+          <Link href="/booking" className="flex h-10 items-center rounded-xl bg-purple-600 px-5 font-semibold text-white transition-colors hover:bg-purple-700">
+            Sewa sekarang
           </Link>
-
-          {/* Desktop nav */}
-          <div className="hidden md:flex items-center gap-3">
-            <a
-              href={`https://wa.me/${WA_NUMBER}`}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="flex items-center gap-2 text-sm font-medium text-purple-700 hover:text-purple-900 transition-colors cursor-pointer px-3 py-2 rounded-lg hover:bg-purple-50"
-            >
-              <MessageCircle className="w-4 h-4" />
-              <span>WA Admin</span>
-            </a>
-            <Link
-              href="/booking"
-              className="flex items-center gap-2 bg-gradient-to-r from-purple-700 to-purple-600 hover:from-purple-800 hover:to-purple-700 text-white text-sm font-semibold px-5 py-2.5 rounded-xl shadow-md shadow-purple-200 transition-all duration-200 cursor-pointer hover:shadow-purple-300 hover:-translate-y-0.5"
-            >
-              Sewa Sekarang
-            </Link>
-          </div>
-
-          {/* Mobile menu button */}
-          <button
-            onClick={() => setOpen(!open)}
-            className="md:hidden p-2 rounded-lg text-purple-700 hover:bg-purple-50 transition-colors cursor-pointer"
-            aria-label="Menu"
-          >
-            {open ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
-          </button>
         </div>
 
-        {/* Mobile menu */}
-        {open && (
-          <div className="md:hidden pb-4 pt-2 border-t border-purple-100 bg-white/95 backdrop-blur-md rounded-b-2xl shadow-lg">
-            <div className="flex flex-col gap-2 px-2">
-              <a
-                href={`https://wa.me/${WA_NUMBER}`}
-                target="_blank"
-                rel="noopener noreferrer"
-                onClick={() => setOpen(false)}
-                className="flex items-center gap-2 text-sm font-medium text-purple-700 px-4 py-3 rounded-xl hover:bg-purple-50 transition-colors cursor-pointer"
-              >
-                <MessageCircle className="w-4 h-4" />
-                <span>WA Admin</span>
-              </a>
-              <Link
-                href="/booking"
-                onClick={() => setOpen(false)}
-                className="flex items-center justify-center bg-gradient-to-r from-purple-700 to-purple-600 text-white text-sm font-semibold px-5 py-3 rounded-xl shadow-md transition-all cursor-pointer"
-              >
-                Sewa Sekarang
-              </Link>
-            </div>
-          </div>
-        )}
+        <button
+          type="button"
+          onClick={() => setOpen(!open)}
+          aria-expanded={open}
+          aria-label={open ? "Tutup menu" : "Buka menu"}
+          className="grid h-11 w-11 cursor-pointer place-items-center rounded-xl hover:bg-purple-50 md:hidden"
+        >
+          {open ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
+        </button>
       </div>
+
+      {open && (
+        <div className="border-t border-purple-100 px-4 py-3 md:hidden" onClick={() => setOpen(false)}>
+          {LINKS.map((l) => (
+            <Link key={l.href} href={l.href} className="flex h-12 items-center text-lg font-medium">{l.label}</Link>
+          ))}
+          <a href={`https://wa.me/${WA_NUMBER}`} target="_blank" rel="noopener noreferrer" className="flex h-12 items-center text-lg font-medium">
+            WA admin
+          </a>
+          <Link href="/booking" className="mt-2 flex h-12 items-center justify-center rounded-xl bg-purple-600 font-semibold text-white">
+            Sewa sekarang
+          </Link>
+        </div>
+      )}
     </nav>
   );
 }
