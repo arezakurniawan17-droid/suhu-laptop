@@ -21,8 +21,8 @@ export default function Navbar() {
     <nav className="fixed inset-x-0 top-0 z-50 border-b border-purple-100 bg-white text-purple-950">
       <div className="mx-auto flex h-16 max-w-[75rem] items-center justify-between px-4 sm:px-6">
         <Link href="/" className="flex items-center gap-2.5">
-          <Image src="/logo.jpg" alt="" width={36} height={36} className="h-9 w-9 rounded-xl" loading="eager" />
-          <span className="font-heading text-xl font-bold tracking-tight">Suhu Laptop</span>
+          <Image src="/logo-teman.jpg" alt="" width={36} height={36} className="h-9 w-9 rounded-xl" loading="eager" />
+          <span className="font-heading text-xl font-bold tracking-tight">Teman Laptop</span>
         </Link>
 
         <div className="hidden items-center gap-7 text-sm font-medium md:flex">

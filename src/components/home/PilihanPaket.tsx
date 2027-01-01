@@ -113,7 +113,7 @@ export default function PilihanPaket() {
                     </Link>
                   ) : (
                     <a
-                      href={`https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(`Halo Admin Suhu Laptop, tolong kabari saya kalau ${info.label} sudah bisa disewa.`)}`}
+                      href={`https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(`Halo Admin Teman Laptop, tolong kabari saya kalau ${info.label} sudah bisa disewa.`)}`}
                       target="_blank"
                       rel="noopener noreferrer"
                       className="mt-5 flex h-12 items-center justify-center rounded-xl border border-purple-300 font-semibold text-purple-950 transition-colors hover:bg-purple-50"

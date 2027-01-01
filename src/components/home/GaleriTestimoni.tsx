@@ -33,7 +33,7 @@ export default function GaleriTestimoni({ gambar }: { gambar: string[] }) {
           >
             <Image
               src={src}
-              alt={`Testimoni penyewa Suhu Laptop ${i + 1}`}
+              alt={`Testimoni penyewa Teman Laptop ${i + 1}`}
               fill
               sizes="256px"
               className="object-cover transition-transform duration-500 hover:scale-105"
@@ -57,7 +57,7 @@ export default function GaleriTestimoni({ gambar }: { gambar: string[] }) {
         className="m-auto bg-transparent backdrop:bg-purple-950/90"
       >
         <div className="relative aspect-[9/16] h-[min(78dvh,160vw)] overflow-hidden rounded-2xl bg-purple-950">
-          <Image src={gambar[aktif]} alt={`Testimoni penyewa Suhu Laptop ${aktif + 1}`} fill sizes="90vw" className="object-contain" />
+          <Image src={gambar[aktif]} alt={`Testimoni penyewa Teman Laptop ${aktif + 1}`} fill sizes="90vw" className="object-contain" />
         </div>
         <div className="mt-3 flex justify-center gap-3">
           <button type="button" aria-label="Sebelumnya" onClick={() => pindah(-1)} className={tombol}><ChevronLeft /></button>

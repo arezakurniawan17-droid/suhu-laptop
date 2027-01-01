@@ -1,6 +1,6 @@
 import Link from "next/link";
 import Navbar from "@/components/Navbar";
-import { OUTLET_ALAMAT } from "@/lib/pricing";
+import { OUTLET_AREA } from "@/lib/pricing";
 import {
   Shield, Clock, Package, AlertCircle, CreditCard, Lock,
   Scale, Laptop, ArrowLeft
@@ -14,7 +14,8 @@ const SECTIONS = [
       "Layanan sewa laptop hanya tersedia untuk perorangan (Mahasiswa, Karyawan, Guru).",
       "Penyewa wajib berdomisili atau berada di wilayah Bandar Lampung.",
       "Penyewa minimal berusia 17 tahun dan memiliki identitas resmi.",
-      `Pengambilan & pengembalian dilakukan di outlet: ${OUTLET_ALAMAT}.`,
+      `Pengambilan & pengembalian dilakukan sendiri oleh penyewa di lokasi kami: ${OUTLET_AREA}.`,
+      "Kami tidak melayani antar atau jemput laptop.",
       "Jam operasional: Senin–Jumat, 08.00–16.00 WIB.",
       "Booking di luar jam operasional diproses pada hari kerja berikutnya.",
     ],
@@ -27,7 +28,7 @@ const SECTIONS = [
       "Dokumen yang diterima: KTP, SIM A, SIM C, STNK, atau Passport.",
       "Semua dokumen wajib atas nama satu penyewa yang sama.",
       "Dokumen dijaga kerahasiaannya dan dikembalikan saat laptop kembali dalam kondisi baik.",
-      "Suhu Laptop berhak menolak jika dokumen tidak memenuhi syarat.",
+      "Teman Laptop berhak menolak jika dokumen tidak memenuhi syarat.",
     ],
   },
   {
@@ -45,7 +46,7 @@ const SECTIONS = [
     items: [
       "Durasi sewa dihitung sejak jam pengambilan laptop.",
       "Denda keterlambatan: Rp10.000 per jam.",
-      "Jika penyewa tidak dapat dihubungi dalam 1×24 jam setelah waktu pengembalian, Suhu Laptop berhak melaporkan ke pihak kepolisian.",
+      "Jika penyewa tidak dapat dihubungi dalam 1×24 jam setelah waktu pengembalian, Teman Laptop berhak melaporkan ke pihak kepolisian.",
     ],
   },
   {
@@ -77,7 +78,7 @@ const SECTIONS = [
   },
   {
     icon: Scale,
-    title: "8. Hak Suhu Laptop",
+    title: "8. Hak Teman Laptop",
     items: [
       "Berhak membatalkan pesanan jika dokumen jaminan tidak memenuhi syarat.",
       "Berhak mengambil tindakan hukum jika terjadi penyalahgunaan barang sewaan.",
@@ -96,7 +97,7 @@ export default function KetentuanPage() {
           <div className="relative z-10">
             <div className="inline-flex items-center gap-2 bg-white/15 backdrop-blur border border-white/25 rounded-full px-4 py-2 mb-4 text-white/90 text-sm font-medium">
               <Laptop className="w-4 h-4" />
-              Suhu Laptop Lampung
+              Teman Laptop Lampung
             </div>
             <h1 className="text-3xl sm:text-4xl font-extrabold text-white mb-3">
               Ketentuan & Kebijakan

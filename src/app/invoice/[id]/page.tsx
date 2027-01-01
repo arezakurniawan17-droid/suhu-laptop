@@ -78,7 +78,7 @@ export default function InvoicePage() {
       doc.setTextColor(255, 255, 255);
       doc.setFontSize(16);
       doc.setFont("helvetica", "bold");
-      doc.text("SUHU LAPTOP LAMPUNG", 105, 15, { align: "center" });
+      doc.text("TEMAN LAPTOP LAMPUNG", 105, 15, { align: "center" });
       doc.setFontSize(10);
       doc.setFont("helvetica", "normal");
       doc.text("SURAT PERJANJIAN SEWA MENYEWA", 105, 25, { align: "center" });
@@ -168,7 +168,7 @@ export default function InvoicePage() {
         doc.text("Penyewa", margin, y);
       }
 
-      const filename = `SuhuLaptop_${order.nama.replace(/\s+/g, "_")}_${tanggalISO(tanggalAmbil)}.pdf`;
+      const filename = `TemanLaptop_${order.nama.replace(/\s+/g, "_")}_${tanggalISO(tanggalAmbil)}.pdf`;
       doc.save(filename);
     } catch (err) {
       console.error("PDF error:", err);

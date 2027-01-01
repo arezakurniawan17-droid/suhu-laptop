@@ -125,8 +125,7 @@ export const JAMINAN_OPTIONS = [
 
 export const WA_NUMBER = "6282182702569";
 
-export const OUTLET_AREA = "Susunan Baru, Bandar Lampung";
-export const OUTLET_ALAMAT = "Susunan Baru, Kec. Tanjung Karang Barat, Kota Bandar Lampung";
+export const OUTLET_AREA = "Susunan Baru, Kota Bandar Lampung";
 // Titik outlet di Google Maps (plus code)
 const OUTLET_TITIK = encodeURIComponent("H6VJ+PGF Susunan Baru, Kota Bandar Lampung, Lampung");
 export const OUTLET_MAPS = `https://www.google.com/maps/search/?api=1&query=${OUTLET_TITIK}`;
@@ -142,21 +141,45 @@ export function buatPesanWA(data: {
   metodeBayar?: "full" | "dp";
   dpBayar?: number;
   tersimpan?: boolean;
+  detail?: {
+    noHp: string;
+    noHpDarurat: string;
+    usernameIg: string;
+    profesi: string;
+    namaInstansi: string;
+    alamat: string;
+    jaminan: string[];
+    kembali: string;
+  };
 }): string {
   const isDP = data.metodeBayar === "dp" && data.dpBayar !== undefined;
   const bayarLine = isDP
     ? `DP Dibayar : ${formatRupiah(data.dpBayar!)} (50%)\nPelunasan  : ${formatRupiah(data.total - data.dpBayar!)} (dibayar di tempat saat ambil)`
     : `Total      : ${formatRupiah(data.total)}`;
 
-  const msg = `Halo Admin Suhu Laptop, saya sudah melakukan ${isDP ? "pembayaran DP" : "pembayaran"} sewa laptop.
+  const d = data.detail;
+  const kembaliLine = d ? `\nKembali   : ${d.kembali}` : "";
+  const dataPenyewa = d
+    ? `
+
+*Data penyewa*
+No. HP    : ${d.noHp}
+HP darurat: ${d.noHpDarurat}
+Instagram : @${d.usernameIg.replace(/^@/, "")}
+Profesi   : ${d.profesi}, ${d.namaInstansi}
+Alamat    : ${d.alamat}
+Jaminan   : ${d.jaminan.map((j) => JAMINAN_OPTIONS.find((o) => o.id === j)?.label ?? j).join(", ")}`
+    : "";
+
+  const msg = `Halo Admin Teman Laptop, saya sudah melakukan ${isDP ? "pembayaran DP" : "pembayaran"} sewa laptop.
 
 Nama      : ${data.nama}
 Kategori  : ${data.kategori}
 Durasi    : ${data.durasi} hari
-Tgl ambil : ${data.tanggalAmbil} pukul ${data.jamAmbil} WIB
-${bayarLine}
+Tgl ambil : ${data.tanggalAmbil} pukul ${data.jamAmbil} WIB${kembaliLine}
+${bayarLine}${dataPenyewa}
 
-(Lampirkan screenshot bukti transfer${isDP ? " DP" : ""})${
+(Lampirkan screenshot bukti transfer${isDP ? " DP" : ""} dan PDF surat perjanjian)${
     data.tersimpan === false ? "\n\nCatatan: order ini belum masuk sistem, mohon dicatat manual." : ""
   }`;
   return encodeURIComponent(msg);

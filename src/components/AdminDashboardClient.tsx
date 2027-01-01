@@ -41,7 +41,7 @@ export default function AdminDashboardClient({ ordersToday, incomeToday, incomeM
     <div className="p-4 md:p-7 pt-16 md:pt-7">
       <div className="mb-7">
         <h1 className="text-2xl font-extrabold text-purple-900">Dashboard</h1>
-        <p className="text-purple-400 text-sm">Selamat datang di admin panel Suhu Laptop</p>
+        <p className="text-purple-400 text-sm">Selamat datang di admin panel Teman Laptop</p>
       </div>
 
       {/* Alert H-1 */}

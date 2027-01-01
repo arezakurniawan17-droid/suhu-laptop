@@ -36,9 +36,9 @@ export default function AdminSidebar() {
       {/* Logo */}
       <div className="p-5 border-b border-purple-100">
         <div className="flex items-center gap-3">
-          <Image src="/logo.jpg" alt="Suhu Laptop" width={40} height={40} className="h-10 w-10 object-cover rounded-xl shadow-sm flex-shrink-0" />
+          <Image src="/logo-teman.jpg" alt="Teman Laptop" width={40} height={40} className="h-10 w-10 object-cover rounded-xl shadow-sm flex-shrink-0" />
           <div className="flex flex-col justify-center gap-0.5">
-            <p className="font-extrabold text-purple-900 leading-tight text-base">Suhu Laptop</p>
+            <p className="font-extrabold text-purple-900 leading-tight text-base">Teman Laptop</p>
             <p className="text-[10px] text-purple-400 font-semibold uppercase tracking-wide leading-tight">Admin Panel</p>
           </div>
         </div>
@@ -89,7 +89,7 @@ export default function AdminSidebar() {
       {/* Mobile top bar */}
       <div className="md:hidden fixed top-0 left-0 right-0 z-50 bg-white border-b border-purple-100 px-4 py-3 flex items-center justify-between">
         <div className="flex items-center gap-2">
-          <Image src="/logo.jpg" alt="Suhu Laptop" width={32} height={32} className="h-8 w-8 object-cover rounded-lg" />
+          <Image src="/logo-teman.jpg" alt="Teman Laptop" width={32} height={32} className="h-8 w-8 object-cover rounded-lg" />
           <span className="font-bold text-purple-900 text-sm">Admin Panel</span>
         </div>
         <button onClick={() => setOpen(true)} className="p-2 cursor-pointer text-purple-700">

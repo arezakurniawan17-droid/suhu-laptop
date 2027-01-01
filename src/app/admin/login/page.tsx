@@ -43,9 +43,9 @@ export default function AdminLoginPage() {
         {/* Logo */}
         <div className="text-center mb-8">
           <div className="flex items-center justify-center gap-3 mb-2">
-            <Image src="/logo.jpg" alt="Suhu Laptop" width={52} height={52} className="h-13 w-13 object-cover rounded-2xl shadow-xl border-2 border-white/30" />
+            <Image src="/logo-teman.jpg" alt="Teman Laptop" width={52} height={52} className="h-13 w-13 object-cover rounded-2xl shadow-xl border-2 border-white/30" />
             <div className="text-left">
-              <h1 className="text-2xl font-extrabold text-white leading-tight">Suhu Laptop</h1>
+              <h1 className="text-2xl font-extrabold text-white leading-tight">Teman Laptop</h1>
               <p className="text-purple-300 text-xs font-semibold uppercase tracking-widest">Admin Dashboard</p>
             </div>
           </div>
@@ -54,7 +54,7 @@ export default function AdminLoginPage() {
         {/* Card */}
         <div className="bg-white rounded-3xl p-7 shadow-2xl shadow-purple-900/30">
           <h2 className="text-xl font-bold text-purple-900 mb-1">Masuk Admin</h2>
-          <p className="text-purple-400 text-sm mb-6">Khusus pemilik Suhu Laptop</p>
+          <p className="text-purple-400 text-sm mb-6">Khusus pemilik Teman Laptop</p>
 
           <form onSubmit={handleSubmit} className="flex flex-col gap-4">
             <div>

@@ -4,6 +4,7 @@ import { Suspense, useState, useRef, useEffect, useCallback } from "react";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { supabase } from "@/lib/supabase";
+import { ADMIN_AKTIF } from "@/lib/config";
 import Navbar from "@/components/Navbar";
 import {
   KATEGORI_INFO, KATEGORI_LIST, DURASI_OPTIONS, JAM_OPTIONS, hitungHarga, formatRupiah,
@@ -191,7 +192,7 @@ function Step2({ data, setData }: { data: BookingData; setData: (d: BookingData)
       : val < minDateStr
       ? `Tanggal paling cepat ${formatTanggalShort(minDate)}.`
       : !isWeekday(d)
-      ? "Sabtu dan Minggu outlet tutup. Pilih Senin–Jumat."
+      ? "Sabtu dan Minggu kami tutup. Pilih Senin–Jumat."
       : "";
     setErrorTanggal(error);
     setData({ ...data, tanggalAmbil: lengkap && !error ? d : null });
@@ -619,7 +620,7 @@ function Step4({ data, setData }: { data: BookingData; setData: (d: BookingData)
           })}
         </div>
         <p className="text-xs text-purple-500 bg-purple-50 p-3 rounded-xl">
-          Dokumen asli diserahkan saat pengambilan di outlet {OUTLET_AREA}. Semua dokumen harus atas nama kamu sendiri.
+          Dokumen asli diserahkan saat pengambilan di lokasi kami, {OUTLET_AREA}. Laptop tidak bisa diantar. Semua dokumen harus atas nama kamu sendiri.
         </p>
       </div>
     </div>
@@ -779,7 +780,7 @@ function Step5({ data, setData }: { data: BookingData; setData: (d: BookingData)
               onClick={(e) => e.stopPropagation()}
               className="text-purple-600 font-semibold underline hover:text-purple-800 cursor-pointer"
             >
-              Ketentuan Sewa Suhu Laptop
+              Ketentuan Sewa Teman Laptop
             </Link>
             , termasuk kebijakan denda, jaminan, dan pembayaran.
           </p>
@@ -847,8 +848,8 @@ function Step6({ data }: { data: BookingData }) {
     setLoading(true);
     // Dibuka sebelum menunggu server, supaya tidak diblokir sebagai popup.
     const tab = window.open("", "_blank");
-    const berhasil = await simpanOrder();
-    setGagalSimpan(!berhasil);
+    const berhasil = ADMIN_AKTIF ? await simpanOrder() : undefined;
+    setGagalSimpan(berhasil === false);
 
     try {
       localStorage.setItem("suhu_order_draft", JSON.stringify({
@@ -872,6 +873,10 @@ function Step6({ data }: { data: BookingData }) {
       metodeBayar: data.metodeBayar,
       dpBayar: isDP ? dp : undefined,
       tersimpan: berhasil,
+      detail: {
+        ...data,
+        kembali: `${formatTanggalShort(tanggalKembali.tanggal)} pukul ${tanggalKembali.jam} WIB`,
+      },
     })}`;
     if (tab) tab.location.href = url;
     else window.location.href = url;
@@ -895,7 +900,7 @@ function Step6({ data }: { data: BookingData }) {
 
       // Logo
       try {
-        const logoRes = await fetch("/logo.jpg");
+        const logoRes = await fetch("/logo-teman.jpg");
         const logoBlob = await logoRes.blob();
         const logoB64 = await new Promise<string>((res) => {
           const reader = new FileReader();
@@ -907,7 +912,7 @@ function Step6({ data }: { data: BookingData }) {
         doc.setTextColor(255, 255, 255);
         doc.setFontSize(15);
         doc.setFont("helvetica", "bold");
-        doc.text("SUHU LAPTOP LAMPUNG", margin + 32, 17);
+        doc.text("TEMAN LAPTOP LAMPUNG", margin + 32, 17);
         doc.setFontSize(9);
         doc.setFont("helvetica", "normal");
         doc.text("SURAT PERJANJIAN SEWA MENYEWA", margin + 32, 25);
@@ -915,7 +920,7 @@ function Step6({ data }: { data: BookingData }) {
         doc.setTextColor(255, 255, 255);
         doc.setFontSize(15);
         doc.setFont("helvetica", "bold");
-        doc.text("SUHU LAPTOP LAMPUNG", 105, 16, { align: "center" });
+        doc.text("TEMAN LAPTOP LAMPUNG", 105, 16, { align: "center" });
         doc.setFontSize(9);
         doc.setFont("helvetica", "normal");
         doc.text("SURAT PERJANJIAN SEWA MENYEWA", 105, 24, { align: "center" });
@@ -973,6 +978,7 @@ function Step6({ data }: { data: BookingData }) {
       addLine("Durasi", data.durasi + " hari");
       addLine("Tanggal Ambil", formatTanggalShort(data.tanggalAmbil!) + " pukul " + data.jamAmbil + " WIB");
       addLine("Tanggal Kembali", formatTanggalShort(tanggalKembali.tanggal) + " pukul " + tanggalKembali.jam + " WIB");
+      addLine("Lokasi Ambil", OUTLET_AREA + " (ambil & kembalikan sendiri)");
       addLine("Bundling", "Laptop + Charger + Tas Laptop");
       addLine("Denda Telat", "Rp10.000/jam");
       y += 1;
@@ -1050,7 +1056,7 @@ function Step6({ data }: { data: BookingData }) {
       doc.setFont("helvetica", "normal");
       doc.text("Penyewa", margin, y);
 
-      const filename = `SuhuLaptop_${data.nama.replace(/\s+/g, "_")}_${tanggalISO(data.tanggalAmbil!)}.pdf`;
+      const filename = `TemanLaptop_${data.nama.replace(/\s+/g, "_")}_${tanggalISO(data.tanggalAmbil!)}.pdf`;
       doc.save(filename);
     } catch (err) {
       console.error("PDF error:", err);
@@ -1124,7 +1130,7 @@ function Step6({ data }: { data: BookingData }) {
         <p className="font-bold text-purple-800 mb-1">Scan QRIS untuk Bayar</p>
         <p className="text-purple-400 text-xs mb-4">Screenshot lalu buka aplikasi dompet digital / m-banking</p>
         <div className="flex justify-center mb-4">
-          <img src="/qris.jpg" alt="QRIS Suhu Laptop" className="w-56 h-56 object-contain rounded-xl border border-purple-100 shadow-sm" />
+          <img src="/qris.jpg" alt="QRIS Teman Laptop" className="w-56 h-56 object-contain rounded-xl border border-purple-100 shadow-sm" />
         </div>
         <div className={`rounded-xl px-4 py-3 inline-block ${isDP ? "bg-green-50" : "bg-purple-50"}`}>
           <p className={`text-xs font-medium mb-0.5 ${isDP ? "text-green-600" : "text-purple-600"}`}>
@@ -1146,7 +1152,7 @@ function Step6({ data }: { data: BookingData }) {
           className="w-full flex items-center justify-center gap-2 bg-purple-700 hover:bg-purple-800 disabled:opacity-60 text-white font-bold py-4 rounded-2xl shadow-lg shadow-purple-200 transition-all cursor-pointer"
         >
           <Download className="w-5 h-5" />
-          Download Surat Perjanjian PDF
+          Cetak Surat Perjanjian (PDF)
         </button>
         <button
           onClick={handleSaveAndWA}
@@ -1167,7 +1173,7 @@ function Step6({ data }: { data: BookingData }) {
 
       <div className="bg-amber-50 border border-amber-200 rounded-2xl p-4">
         <p className="text-amber-700 text-xs leading-relaxed text-center">
-          Setelah transfer, kirim screenshot bukti bayar ke WhatsApp admin agar pesanan dikonfirmasi.
+          Setelah transfer, kirim screenshot bukti bayar dan PDF surat perjanjian ke WhatsApp admin agar pesanan dikonfirmasi.
           Laptop baru bisa diambil setelah pembayaran dikonfirmasi admin.
         </p>
       </div>

@@ -61,7 +61,7 @@ export default function OrdersPage() {
     const blob = new Blob([csv], { type: "text/csv" });
     const a = document.createElement("a");
     a.href = URL.createObjectURL(blob);
-    a.download = `orders_suhu_laptop_${new Date().toISOString().split("T")[0]}.csv`;
+    a.download = `orders_teman_laptop_${new Date().toISOString().split("T")[0]}.csv`;
     a.click();
   };
 

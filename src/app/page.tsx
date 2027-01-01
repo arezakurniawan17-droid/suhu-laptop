@@ -7,12 +7,16 @@ import Navbar from "@/components/Navbar";
 import GaleriTestimoni from "@/components/home/GaleriTestimoni";
 import HargaCepat from "@/components/home/HargaCepat";
 import PilihanPaket from "@/components/home/PilihanPaket";
-import { OUTLET_ALAMAT, OUTLET_AREA, OUTLET_MAPS, OUTLET_MAPS_EMBED, WA_NUMBER } from "@/lib/pricing";
+import { OUTLET_AREA, OUTLET_MAPS, OUTLET_MAPS_EMBED, WA_NUMBER } from "@/lib/pricing";
 
 const INSTAGRAM = "https://www.instagram.com/suhulaptop.lpg/";
-const WA_INSTANSI = `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent("Halo Admin Suhu Laptop, saya ingin tanya tentang sewa laptop untuk instansi")}`;
+const WA_INSTANSI = `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent("Halo Admin Teman Laptop, saya ingin tanya tentang sewa laptop untuk instansi")}`;
 
 const FAQS = [
+  {
+    q: "Apakah laptop bisa diantar?",
+    a: `Belum bisa. Laptop diambil dan dikembalikan sendiri di lokasi kami, di rumah, daerah ${OUTLET_AREA}. Titiknya ada di Google Maps di halaman ini.`,
+  },
   {
     q: "Laptop apa saja yang tersedia?",
     a: "Saat ini tersedia Laptop Standar (Intel i3 / i5) untuk siswa, mahasiswa, dan karyawan. Unit i3 atau i5 serta merk menyesuaikan ketersediaan. Laptop Gaming (i7) dan MacBook sedang full rent.",
@@ -23,7 +27,7 @@ const FAQS = [
   },
   {
     q: "Dokumen jaminan apa yang diperlukan?",
-    a: "Minimal 2 dokumen dari pilihan: KTP, SIM A, SIM C, STNK, atau Passport. Semua dokumen harus atas nama satu orang. Dokumen asli diserahkan saat pengambilan laptop di outlet.",
+    a: "Minimal 2 dokumen dari pilihan: KTP, SIM A, SIM C, STNK, atau Passport. Semua dokumen harus atas nama satu orang. Dokumen asli diserahkan saat pengambilan laptop di lokasi kami.",
   },
   {
     q: "Bagaimana cara membayar?",
@@ -31,7 +35,7 @@ const FAQS = [
   },
   {
     q: "Berapa denda jika terlambat mengembalikan?",
-    a: "Denda keterlambatan Rp10.000 per jam. Jika tidak dapat dihubungi lebih dari 24 jam setelah waktu kembali, Suhu Laptop berhak melaporkan ke pihak kepolisian.",
+    a: "Denda keterlambatan Rp10.000 per jam. Jika tidak dapat dihubungi lebih dari 24 jam setelah waktu kembali, Teman Laptop berhak melaporkan ke pihak kepolisian.",
   },
   {
     q: "Apakah ada promo atau diskon?",
@@ -48,7 +52,7 @@ const CARA_SEWA = [
   { label: "Atur jadwal", desc: "Tentukan tanggal, jam ambil, dan durasi sewa 1–7 hari." },
   { label: "Isi data", desc: "Lengkapi data diri dan pilih minimal 2 dokumen jaminan." },
   { label: "Bayar QRIS", desc: "Tanda tangan digital, lalu bayar lunas atau DP 50%." },
-  { label: "Ambil laptop", desc: `Datang ke outlet ${OUTLET_AREA} dengan dokumen jaminan asli.` },
+  { label: "Ambil laptop", desc: `Ambil sendiri di lokasi kami, ${OUTLET_AREA}. Bawa dokumen jaminan asli.` },
 ];
 
 // Dibaca saat build: cukup taruh gambar di public/testimoni, lalu deploy.
@@ -80,7 +84,7 @@ export default function Home() {
                 Butuh laptop? Sewa aja.
               </h1>
               <p className="mt-6 max-w-md text-lg text-white/90">
-                Buat tugas, skripsi, atau kerja. Mulai Rp149.000 per hari, sudah dengan charger dan tas. Ambil di {OUTLET_AREA}.
+                Buat tugas, skripsi, atau kerja. Mulai Rp149.000 per hari, sudah dengan charger dan tas. Ambil sendiri di {OUTLET_AREA}.
               </p>
               <div className="mt-8 max-w-md">
                 <HargaCepat />
@@ -176,7 +180,8 @@ export default function Home() {
         <section id="lokasi" className="grid scroll-mt-16 bg-purple-50 lg:grid-cols-[2fr_3fr]">
           <div className="flex flex-col justify-center px-4 py-16 sm:px-6 lg:py-24 lg:pl-[max(1.5rem,calc((100vw-72rem)/2))] lg:pr-12">
             <h2 className="font-heading text-4xl font-bold tracking-tight sm:text-5xl">Ambil di sini</h2>
-            <p className="mt-4 text-lg">{OUTLET_ALAMAT}</p>
+            <p className="mt-4 text-lg">{OUTLET_AREA}</p>
+            <p className="mt-2 text-purple-900/80">Laptop diambil dan dikembalikan sendiri di sini. Kami tidak melayani antar.</p>
             <p className="mt-2 text-purple-900/80">Senin–Jumat, 08.00–16.00 WIB</p>
             <a href={OUTLET_MAPS} target="_blank" rel="noopener noreferrer" className="mt-8 inline-flex h-13 items-center gap-2 self-start rounded-xl bg-purple-600 px-6 font-semibold text-white transition-colors hover:bg-purple-700">
               <MapPin className="h-5 w-5" /> Buka di Google Maps
@@ -184,7 +189,7 @@ export default function Home() {
           </div>
           <iframe
             src={OUTLET_MAPS_EMBED}
-            title="Peta lokasi outlet Suhu Laptop"
+            title="Peta lokasi Teman Laptop"
             loading="lazy"
             referrerPolicy="no-referrer-when-downgrade"
             className="h-96 w-full border-0 bg-purple-100 lg:h-full lg:min-h-[30rem]"
@@ -197,14 +202,14 @@ export default function Home() {
         <div className="mx-auto grid max-w-6xl gap-10 md:grid-cols-[2fr_1fr_1fr]">
           <div>
             <div className="flex items-center gap-3">
-              <Image src="/logo.jpg" alt="" width={44} height={44} className="rounded-xl" />
-              <span className="font-heading text-2xl font-bold text-white">Suhu Laptop</span>
+              <Image src="/logo-teman.jpg" alt="" width={44} height={44} className="rounded-xl" />
+              <span className="font-heading text-2xl font-bold text-white">Teman Laptop</span>
             </div>
-            <p className="mt-4 max-w-xs">Sewa laptop harian di Bandar Lampung. Booking online, ambil di outlet.</p>
+            <p className="mt-4 max-w-xs">Sewa laptop harian di Bandar Lampung. Booking online, ambil sendiri di lokasi.</p>
           </div>
           <div className="space-y-2">
-            <p className="font-semibold text-white">Outlet</p>
-            <p>{OUTLET_ALAMAT}</p>
+            <p className="font-semibold text-white">Lokasi ambil</p>
+            <p>{OUTLET_AREA}</p>
             <p>
               <a href={OUTLET_MAPS} target="_blank" rel="noopener noreferrer" className="font-semibold text-white underline underline-offset-4 hover:text-yellow-300">
                 Buka di Google Maps
@@ -219,7 +224,7 @@ export default function Home() {
             <Link href="/ketentuan">Ketentuan sewa</Link>
           </div>
         </div>
-        <p className="mx-auto mt-12 max-w-6xl border-t border-purple-800 pt-6 text-sm">© {new Date().getFullYear()} Suhu Laptop Lampung</p>
+        <p className="mx-auto mt-12 max-w-6xl border-t border-purple-800 pt-6 text-sm">© {new Date().getFullYear()} Teman Laptop Lampung</p>
       </footer>
 
       {/* Tombol tetap di HP */}
