@@ -17,9 +17,9 @@ const KEBUTUHAN: { label: string; paket: Kategori }[] = [
 ];
 
 const FOTO: Record<Kategori, { src: string; alt: string }> = {
-  starter: { src: "/foto/standar.jpg", alt: "Belajar online dengan laptop di meja" },
-  pro: { src: "/foto/gaming.jpg", alt: "Perlengkapan gaming dengan lampu ungu" },
-  macbook: { src: "/foto/macbook.jpg", alt: "MacBook terbuka di atas meja kayu" },
+  starter: { src: "/foto/laptop-windows.jpg", alt: "Laptop Windows di atas meja kayu" },
+  pro: { src: "/foto/laptop-gaming.jpg", alt: "Laptop gaming Lenovo Legion dengan keyboard menyala" },
+  macbook: { src: "/foto/laptop-macbook.jpg", alt: "MacBook dengan logo Apple" },
 };
 
 export default function PilihanPaket() {
@@ -127,6 +127,7 @@ export default function PilihanPaket() {
           );
         })}
       </div>
+      <p className="mt-4 text-sm text-purple-900/70">Foto hanya ilustrasi. Merk dan model laptop menyesuaikan unit yang tersedia.</p>
     </>
   );
 }
