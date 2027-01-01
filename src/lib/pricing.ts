@@ -15,10 +15,10 @@ interface KategoriInfo {
 
 export const KATEGORI_INFO: Record<Kategori, KategoriInfo> = {
   starter: {
-    label: "Laptop Kuliah",
-    tagline: "Untuk kuliah, kantor & tugas ringan",
+    label: "Laptop Belajar & Kerja",
+    tagline: "Untuk siswa, mahasiswa & karyawan",
     spek: "Intel i3 / i5, RAM 4–8GB, SSD",
-    cocokUntuk: ["Tugas kuliah & skripsi", "Word, Excel, PowerPoint", "Browsing, Zoom & presentasi"],
+    cocokUntuk: ["Tugas sekolah, kuliah & skripsi", "Kerja kantor: Word, Excel, PPT", "Browsing, Zoom & presentasi"],
     badge: "Ready",
     tersedia: true,
     hargaPerHari: 149000,
@@ -38,7 +38,7 @@ export const KATEGORI_INFO: Record<Kategori, KategoriInfo> = {
     label: "MacBook",
     tagline: "Untuk kreator & pengguna Apple",
     spek: "Apple MacBook, macOS",
-    cocokUntuk: ["Desain & konten kreatif", "Aplikasi khusus macOS", "Kerja mobile & presentasi"],
+    cocokUntuk: ["Desain & konten kreatif", "Aplikasi khusus macOS", "Kuliah, kerja & presentasi"],
     badge: null,
     tersedia: false,
     hargaPerHari: null,
@@ -48,7 +48,7 @@ export const KATEGORI_INFO: Record<Kategori, KategoriInfo> = {
 
 export const KATEGORI_LIST = Object.keys(KATEGORI_INFO) as Kategori[];
 
-// Order lama tersimpan sebagai "i3" / "i5"; sekarang keduanya masuk Laptop Kuliah (starter).
+// Order lama tersimpan sebagai "i3" / "i5"; sekarang keduanya masuk Laptop Belajar & Kerja (starter).
 export const KATEGORI_LAMA_STARTER = ["i3", "i5"];
 
 export function normalisasiKategori(kategori: string): Kategori {

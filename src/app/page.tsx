@@ -16,7 +16,7 @@ import {
 const FAQS = [
   {
     q: "Laptop apa saja yang tersedia?",
-    a: "Saat ini tersedia Laptop Kuliah (Intel i3 / i5) untuk kuliah, Office, dan tugas ringan. Unit i3 atau i5 serta merk menyesuaikan ketersediaan. Laptop Gaming (i7) dan MacBook saat ini belum tersedia.",
+    a: "Saat ini tersedia Laptop Belajar & Kerja (Intel i3 / i5) untuk siswa, mahasiswa, dan karyawan. Unit i3 atau i5 serta merk menyesuaikan ketersediaan. Laptop Gaming (i7) dan MacBook saat ini belum tersedia.",
   },
   {
     q: "Apa saja yang sudah termasuk dalam paket sewa?",
@@ -36,7 +36,7 @@ const FAQS = [
   },
   {
     q: "Apakah ada promo atau diskon?",
-    a: "Ada! Promo 3 hari: Laptop Kuliah hanya Rp319.000 (hemat Rp128.000) dari harga normal per hari.",
+    a: "Ada! Promo 3 hari: Laptop Belajar & Kerja hanya Rp319.000 (hemat Rp128.000) dari harga normal per hari.",
   },
   {
     q: "Bisakah sewa untuk instansi atau acara?",
@@ -265,7 +265,7 @@ export default function Home() {
                 </div>
                 <div>
                   <p className="font-bold text-yellow-900">Promo Sewa 3 Hari!</p>
-                  <p className="text-yellow-800 text-sm">Laptop Kuliah cuma Rp319.000, hemat Rp128.000</p>
+                  <p className="text-yellow-800 text-sm">Laptop Belajar & Kerja cuma Rp319.000, hemat Rp128.000</p>
                 </div>
               </div>
               <Link

@@ -100,7 +100,7 @@ export default function OrdersPage() {
           <select value={kategoriFilter} onChange={(e) => setKategoriFilter(e.target.value)}
             className="px-4 pr-8 py-2.5 border-2 border-purple-200 rounded-xl text-sm text-purple-900 focus:outline-none focus:border-purple-500 appearance-none cursor-pointer bg-white">
             <option value="all">Semua Kategori</option>
-            <option value="starter">Laptop Kuliah (i3/i5)</option>
+            <option value="starter">Laptop Belajar & Kerja (i3/i5)</option>
             <option value="pro">Laptop Gaming</option>
             <option value="macbook">MacBook</option>
           </select>
