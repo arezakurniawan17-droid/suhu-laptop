@@ -1,5 +1,6 @@
 import { supabaseAdmin } from '@/lib/supabase-admin'
 import LaporanClient from '@/components/LaporanClient'
+import { normalisasiKategori } from '@/lib/pricing'
 
 export const revalidate = 0
 
@@ -19,7 +20,7 @@ async function getLaporan() {
     d.setDate(1)
     d.setMonth(d.getMonth() - i)
     const key = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}`
-    monthly[key] = { gross: 0, days: 0, count: 0, byKategori: { i3: 0, i5: 0, macbook: 0 } }
+    monthly[key] = { gross: 0, days: 0, count: 0, byKategori: { starter: 0, pro: 0, macbook: 0 } }
   }
 
   for (const o of all) {
@@ -28,7 +29,7 @@ async function getLaporan() {
       monthly[key].gross += o.total_bayar
       monthly[key].days += o.durasi_hari
       monthly[key].count += 1
-      monthly[key].byKategori[o.kategori] = (monthly[key].byKategori[o.kategori] ?? 0) + 1
+      monthly[key].byKategori[normalisasiKategori(o.kategori)] = (monthly[key].byKategori[normalisasiKategori(o.kategori)] ?? 0) + 1
     }
   }
 
@@ -46,11 +47,11 @@ async function getLaporan() {
   const totalKonsinyasi = totalDays * 50000
   const totalNet = totalGross - totalKonsinyasi
 
-  const byKategori = { i3: 0, i5: 0, macbook: 0 }
-  const incomeByKategori = { i3: 0, i5: 0, macbook: 0 }
+  const byKategori = { starter: 0, pro: 0, macbook: 0 }
+  const incomeByKategori = { starter: 0, pro: 0, macbook: 0 }
   for (const o of all) {
-    byKategori[o.kategori as keyof typeof byKategori] = (byKategori[o.kategori as keyof typeof byKategori] ?? 0) + 1
-    incomeByKategori[o.kategori as keyof typeof incomeByKategori] = (incomeByKategori[o.kategori as keyof typeof incomeByKategori] ?? 0) + o.total_bayar
+    byKategori[normalisasiKategori(o.kategori)] = (byKategori[normalisasiKategori(o.kategori)] ?? 0) + 1
+    incomeByKategori[normalisasiKategori(o.kategori)] = (incomeByKategori[normalisasiKategori(o.kategori)] ?? 0) + o.total_bayar
   }
 
   return { rows, totalGross, totalKonsinyasi, totalNet, totalOrders: all.length, byKategori, incomeByKategori }

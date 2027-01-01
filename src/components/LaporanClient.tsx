@@ -1,6 +1,6 @@
 "use client";
 
-import { formatRupiah } from "@/lib/pricing";
+import { formatRupiah, KATEGORI_INFO, KATEGORI_LIST } from "@/lib/pricing";
 import { TrendingUp, TrendingDown, DollarSign, Package } from "lucide-react";
 import {
   BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip,
@@ -71,9 +71,9 @@ formatter={(v: any) => formatRupiah(Number(v ?? 0))} />
 
       {/* Rekap per kategori */}
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-7">
-        {(["i3", "i5", "macbook"] as const).map((k) => (
+        {KATEGORI_LIST.map((k) => (
           <div key={k} className="bg-white rounded-2xl border border-purple-100 p-4 shadow-sm">
-            <p className="font-bold text-purple-900 capitalize mb-3">{k === "macbook" ? "MacBook" : `Laptop ${k.toUpperCase()}`}</p>
+            <p className="font-bold text-purple-900 capitalize mb-3">{KATEGORI_INFO[k].label}</p>
             <p className="text-2xl font-extrabold text-purple-900">{byKategori[k] ?? 0}x</p>
             <p className="text-purple-400 text-xs mb-2">disewa</p>
             <p className="text-sm font-bold text-purple-700">{formatRupiah(incomeByKategori[k] ?? 0)}</p>

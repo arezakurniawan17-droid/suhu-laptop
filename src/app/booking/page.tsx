@@ -6,7 +6,7 @@ import { useRouter } from "next/navigation";
 import { supabase } from "@/lib/supabase";
 import Navbar from "@/components/Navbar";
 import {
-  KATEGORI_INFO, DURASI_OPTIONS, JAM_OPTIONS, hitungHarga, formatRupiah,
+  KATEGORI_INFO, KATEGORI_LIST, DURASI_OPTIONS, JAM_OPTIONS, hitungHarga, formatRupiah,
   formatTanggal, formatTanggalShort, hitungTanggalKembali, isWeekday, JAMINAN_OPTIONS,
   WA_NUMBER, buatPesanWA
 } from "@/lib/pricing";
@@ -105,10 +105,10 @@ function Step1({ data, setData }: { data: BookingData; setData: (d: BookingData)
         <p className="text-purple-500 text-sm">Setiap paket termasuk laptop, charger, dan tas</p>
       </div>
       <div className="grid grid-cols-1 gap-4">
-        {(Object.keys(KATEGORI_INFO) as Kategori[]).map((id) => {
+        {KATEGORI_LIST.map((id) => {
           const info = KATEGORI_INFO[id];
           const selected = data.kategori === id;
-          const isUnavailable = id === "macbook";
+          const isUnavailable = !info.tersedia;
           return (
             <button
               key={id}
@@ -137,21 +137,20 @@ function Step1({ data, setData }: { data: BookingData; setData: (d: BookingData)
                       </span>
                     )}
                     {isUnavailable && (
-                      <span className="bg-red-100 text-red-400 text-xs font-bold px-2 py-0.5 rounded-full">
-                        Full Rent
+                      <span className="bg-purple-100 text-purple-600 text-xs font-bold px-2 py-0.5 rounded-full">
+                        Segera Hadir
                       </span>
                     )}
                   </div>
                   <p className={`text-xs mb-2 ${isUnavailable ? "text-gray-400" : "text-purple-500"}`}>{info.spek}</p>
-                  <p className={`text-sm ${isUnavailable ? "text-gray-400" : "text-purple-700"}`}>{isUnavailable ? "Sedang tidak tersedia — semua unit sedang disewa" : info.cocokUntuk}</p>
+                  <p className={`text-sm ${isUnavailable ? "text-gray-400" : "text-purple-700"}`}>{info.tagline}</p>
                 </div>
-                <div className="text-right flex-shrink-0">
-                  <p className={`text-xs ${isUnavailable ? "text-gray-400" : "text-purple-400"}`}>mulai</p>
+                {info.hargaPerHari !== null && <div className="text-right flex-shrink-0">
                   <p className={`font-bold text-lg ${isUnavailable ? "text-gray-400" : selected ? "text-purple-700" : "text-purple-900"}`}>
                     {formatRupiah(info.hargaPerHari)}
                   </p>
                   <p className={`text-xs ${isUnavailable ? "text-gray-400" : "text-purple-400"}`}>/hari</p>
-                </div>
+                </div>}
               </div>
               {selected && !isUnavailable && (
                 <div className="mt-3 flex items-center gap-2 text-purple-600 text-sm font-semibold">

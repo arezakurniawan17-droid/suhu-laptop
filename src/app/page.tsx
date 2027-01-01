@@ -4,7 +4,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { useState } from "react";
 import Navbar from "@/components/Navbar";
-import { KATEGORI_INFO, hitungHarga, formatRupiah, WA_NUMBER } from "@/lib/pricing";
+import { KATEGORI_INFO, KATEGORI_LIST, formatRupiah, WA_NUMBER } from "@/lib/pricing";
 import type { Kategori } from "@/lib/pricing";
 import {
   Laptop, MessageCircle, ChevronDown, ChevronUp,
@@ -16,7 +16,7 @@ import {
 const FAQS = [
   {
     q: "Laptop apa saja yang tersedia?",
-    a: "Kami menyediakan 3 kategori: Laptop i3 (tugas kuliah & office), Laptop i5 (multitasking & desain ringan), dan MacBook (creative work & macOS). Merk bersifat random sesuai ketersediaan, namun spesifikasi dijamin sesuai kategori.",
+    a: "Saat ini tersedia Laptop Starter (Intel i3 / i5) untuk kuliah, Office, dan tugas ringan. Unit i3 atau i5 serta merk menyesuaikan ketersediaan. Laptop Pro (i7 / gaming) dan MacBook segera hadir.",
   },
   {
     q: "Apa saja yang sudah termasuk dalam paket sewa?",
@@ -36,7 +36,7 @@ const FAQS = [
   },
   {
     q: "Apakah ada promo atau diskon?",
-    a: "Ada! Promo 3 hari: Laptop i3 hanya Rp319.000 (hemat Rp128.000), Laptop i5 & MacBook hanya Rp379.000 (hemat Rp158.000). Jauh lebih hemat dari harga normal per hari.",
+    a: "Ada! Promo 3 hari: Laptop Starter hanya Rp319.000 (hemat Rp128.000) dari harga normal per hari.",
   },
   {
     q: "Bisakah sewa untuk instansi atau acara?",
@@ -65,7 +65,7 @@ const GALLERY_ROW2 = [
 ];
 
 const CARA_SEWA = [
-  { icon: Monitor, label: "Pilih Laptop", desc: "Pilih kategori laptop sesuai kebutuhanmu: i3, i5, atau MacBook" },
+  { icon: Monitor, label: "Pilih Laptop", desc: "Pilih paket laptop yang sesuai dengan kebutuhanmu" },
   { icon: Clock, label: "Atur Jadwal", desc: "Tentukan tanggal ambil, jam, dan durasi sewa (1–7 hari)" },
   { icon: FileText, label: "Isi Data", desc: "Lengkapi data diri dan pilih dokumen jaminan minimal 2 jenis" },
   { icon: CreditCard, label: "Bayar QRIS", desc: "Tanda tangan digital & bayar via QRIS. Invoice otomatis terbuat" },
@@ -103,81 +103,74 @@ function FaqItem({ q, a, idx }: { q: string; a: string; idx: number }) {
 
 function KategoriCard({ id }: { id: Kategori }) {
   const info = KATEGORI_INFO[id];
-  const isPopuler = info.badge === "Terpopuler";
-  const isUnavailable = id === "macbook";
+  const ready = info.tersedia;
 
   return (
     <div
-      className={`relative rounded-3xl p-6 flex flex-col gap-4 transition-all duration-300 ${
-        isUnavailable
-          ? "bg-gray-100 border-2 border-gray-200 text-gray-400 opacity-75"
-          : isPopuler
+      className={`rounded-3xl p-6 flex flex-col gap-4 transition-all duration-300 ${
+        ready
           ? "bg-gradient-to-br from-purple-700 to-purple-900 text-white shadow-xl shadow-purple-200 card-hover"
-          : "bg-white border-2 border-purple-100 text-purple-900 hover:border-purple-200 card-hover"
+          : "bg-white border-2 border-dashed border-purple-200 text-purple-900"
       }`}
     >
-      {isUnavailable && (
-        <div className="absolute inset-0 rounded-3xl flex items-center justify-center z-10">
-          <div className="bg-gray-800/80 backdrop-blur-sm text-white text-center px-5 py-3 rounded-2xl">
-            <p className="text-lg font-extrabold">Full Rent</p>
-            <p className="text-xs text-gray-300 mt-0.5">Sedang tidak tersedia</p>
-          </div>
-        </div>
-      )}
-
       <div className="flex items-center justify-between">
-        <div className={`w-12 h-12 rounded-2xl flex items-center justify-center ${isUnavailable ? "bg-gray-200" : isPopuler ? "bg-white/20" : "bg-purple-50"}`}>
-          <Monitor className={`w-6 h-6 ${isUnavailable ? "text-gray-400" : isPopuler ? "text-white" : "text-purple-600"}`} />
+        <div className={`w-12 h-12 rounded-2xl flex items-center justify-center ${ready ? "bg-white/20" : "bg-purple-50"}`}>
+          <Monitor className={`w-6 h-6 ${ready ? "text-white" : "text-purple-400"}`} />
         </div>
-        {info.badge && !isUnavailable && (
-          <span className="bg-yellow-400 text-yellow-900 text-xs font-bold px-3 py-1 rounded-full">
-            {info.badge}
-          </span>
-        )}
-        {isUnavailable && (
-          <span className="bg-red-100 text-red-500 text-xs font-bold px-3 py-1 rounded-full border border-red-200">
-            Tidak Tersedia
-          </span>
+        {ready ? (
+          info.badge && (
+            <span className="bg-yellow-400 text-yellow-900 text-xs font-bold px-3 py-1 rounded-full">{info.badge}</span>
+          )
+        ) : (
+          <span className="bg-purple-100 text-purple-600 text-xs font-bold px-3 py-1 rounded-full">Segera Hadir</span>
         )}
       </div>
 
       <div>
-        <h3 className={`text-xl font-bold mb-1 ${isUnavailable ? "text-gray-500" : isPopuler ? "text-white" : "text-purple-900"}`}>{info.label}</h3>
-        <p className={`text-xs font-medium ${isUnavailable ? "text-gray-400" : isPopuler ? "text-purple-200" : "text-purple-500"}`}>{info.spek}</p>
+        <h3 className="text-xl font-bold mb-1">{info.label}</h3>
+        <p className={`text-sm font-semibold ${ready ? "text-yellow-300" : "text-purple-600"}`}>{info.tagline}</p>
+        <p className={`text-xs font-medium mt-1 ${ready ? "text-purple-200" : "text-purple-500"}`}>{info.spek}</p>
       </div>
 
-      <p className={`text-sm ${isUnavailable ? "text-gray-400" : isPopuler ? "text-purple-100" : "text-purple-700"}`}>{info.cocokUntuk}</p>
-
-      <div className={`rounded-2xl p-4 ${isUnavailable ? "bg-gray-200" : isPopuler ? "bg-white/15" : "bg-purple-50"}`}>
-        <p className={`text-xs font-medium mb-1 ${isUnavailable ? "text-gray-400" : isPopuler ? "text-purple-200" : "text-purple-500"}`}>Mulai dari</p>
-        <p className={`text-2xl font-bold ${isUnavailable ? "text-gray-400" : isPopuler ? "text-white" : "text-purple-900"}`}>{formatRupiah(info.hargaPerHari)}<span className={`text-sm font-medium ${isUnavailable ? "text-gray-400" : isPopuler ? "text-purple-200" : "text-purple-400"}`}>/hari</span></p>
-        <p className={`text-xs mt-1 ${isUnavailable ? "text-gray-400" : isPopuler ? "text-purple-200" : "text-purple-400"}`}>Promo 3 hari: {formatRupiah(hitungHarga(id, 3))}</p>
-      </div>
-
-      <div className="flex gap-4">
-        {["Laptop", "Charger", "Tas"].map((item) => (
-          <div key={item} className="flex items-center gap-1">
-            <CheckCircle className={`w-3.5 h-3.5 ${isUnavailable ? "text-gray-300" : isPopuler ? "text-green-300" : "text-green-500"}`} />
-            <span className={`text-xs ${isUnavailable ? "text-gray-400" : isPopuler ? "text-purple-100" : "text-purple-600"}`}>{item}</span>
-          </div>
+      <ul className="flex flex-col gap-2">
+        {info.cocokUntuk.map((item) => (
+          <li key={item} className={`flex items-center gap-2 text-sm ${ready ? "text-purple-100" : "text-purple-700"}`}>
+            <CheckCircle className={`w-4 h-4 flex-shrink-0 ${ready ? "text-green-300" : "text-purple-300"}`} />
+            {item}
+          </li>
         ))}
+      </ul>
+
+      <div className={`mt-auto rounded-2xl p-4 ${ready ? "bg-white/15" : "bg-purple-50"}`}>
+        {info.hargaPerHari !== null ? (
+          <>
+            <p className={`text-xs font-medium mb-1 ${ready ? "text-purple-200" : "text-purple-500"}`}>Harga sewa</p>
+            <p className="text-2xl font-bold">
+              {formatRupiah(info.hargaPerHari)}
+              <span className={`text-sm font-medium ${ready ? "text-purple-200" : "text-purple-500"}`}>/hari</span>
+            </p>
+            {info.hargaPromo3Hari !== null && (
+              <p className={`text-xs mt-1 ${ready ? "text-purple-200" : "text-purple-500"}`}>
+                Promo 3 hari: {formatRupiah(info.hargaPromo3Hari)}
+              </p>
+            )}
+          </>
+        ) : (
+          <p className="text-sm font-medium text-purple-600">Harga diumumkan saat unit tersedia</p>
+        )}
       </div>
 
-      {isUnavailable ? (
-        <div className="w-full text-center py-3 rounded-xl font-semibold text-sm bg-gray-200 text-gray-400 cursor-not-allowed">
-          Sedang Full Rent
-        </div>
-      ) : (
+      {ready ? (
         <Link
           href="/booking"
-          className={`w-full text-center py-3 rounded-xl font-semibold text-sm transition-all duration-200 cursor-pointer ${
-            isPopuler
-              ? "bg-yellow-400 text-yellow-900 hover:bg-yellow-300 shadow-lg shadow-yellow-500/30"
-              : "bg-purple-600 text-white hover:bg-purple-700 shadow-md shadow-purple-100"
-          }`}
+          className="w-full text-center py-3 rounded-xl font-semibold text-sm transition-all duration-200 cursor-pointer bg-yellow-400 text-yellow-900 hover:bg-yellow-300 shadow-lg shadow-yellow-500/30"
         >
           Sewa {info.label}
         </Link>
+      ) : (
+        <div className="w-full text-center py-3 rounded-xl font-semibold text-sm bg-purple-100 text-purple-500">
+          Segera Hadir
+        </div>
       )}
     </div>
   );
@@ -207,7 +200,7 @@ export default function Home() {
             </h1>
 
             <p className="text-purple-100 text-lg sm:text-xl max-w-2xl mx-auto mb-10 leading-relaxed">
-              Laptop i3, i5, hingga MacBook tersedia untuk sewa harian di Sukarame, Bandar Lampung.
+              Laptop untuk kuliah dan kerja, sewa harian mulai Rp149.000 di Sukarame, Bandar Lampung.
               Booking online, bayar QRIS, ambil langsung.
             </p>
 
@@ -255,13 +248,13 @@ export default function Home() {
           <div className="max-w-6xl mx-auto">
             <div className="text-center mb-12">
               <span className="text-purple-600 text-sm font-bold uppercase tracking-widest">Pilihan Laptop</span>
-              <h2 className="text-3xl sm:text-4xl font-extrabold text-purple-900 mt-2 mb-3">Semua Ada, Semua Terjangkau</h2>
+              <h2 className="text-3xl sm:text-4xl font-extrabold text-purple-900 mt-2 mb-3">Pilih Sesuai Kebutuhanmu</h2>
               <p className="text-purple-600 max-w-xl mx-auto">
-                Hover pada pilihan hari untuk lihat harga. Setiap unit sudah termasuk laptop, charger, dan tas.
+                Setiap unit sudah termasuk laptop, charger, dan tas.
               </p>
             </div>
             <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-              {(["i3", "i5", "macbook"] as Kategori[]).map((id) => (
+              {KATEGORI_LIST.map((id) => (
                 <KategoriCard key={id} id={id} />
               ))}
             </div>
@@ -272,7 +265,7 @@ export default function Home() {
                 </div>
                 <div>
                   <p className="font-bold text-yellow-900">Promo Sewa 3 Hari!</p>
-                  <p className="text-yellow-800 text-sm">i3 cuma Rp319.000 · i5 & MacBook cuma Rp379.000</p>
+                  <p className="text-yellow-800 text-sm">Laptop Starter cuma Rp319.000, hemat Rp128.000</p>
                 </div>
               </div>
               <Link

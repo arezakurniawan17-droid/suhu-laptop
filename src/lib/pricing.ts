@@ -1,20 +1,65 @@
-export type Kategori = "i3" | "i5" | "macbook";
+export type Kategori = "starter" | "pro" | "macbook";
 
-const BASE_PRICE: Record<Kategori, number> = {
-  i3: 149000,
-  i5: 179000,
-  macbook: 179000,
+interface KategoriInfo {
+  label: string;
+  tagline: string;
+  spek: string;
+  cocokUntuk: string[];
+  badge: string | null;
+  // false = tampil sebagai "Segera Hadir" dan tidak bisa dibooking
+  tersedia: boolean;
+  // null = harga belum ditentukan. Wajib diisi sebelum tersedia: true
+  hargaPerHari: number | null;
+  hargaPromo3Hari: number | null;
+}
+
+export const KATEGORI_INFO: Record<Kategori, KategoriInfo> = {
+  starter: {
+    label: "Laptop Starter",
+    tagline: "Untuk kuliah & tugas ringan",
+    spek: "Intel i3 / i5, RAM 4–8GB, SSD",
+    cocokUntuk: ["Tugas kuliah & skripsi", "Word, Excel, PowerPoint", "Browsing, Zoom & presentasi"],
+    badge: "Ready",
+    tersedia: true,
+    hargaPerHari: 149000,
+    hargaPromo3Hari: 319000,
+  },
+  pro: {
+    label: "Laptop Pro",
+    tagline: "Untuk kerja berat & gaming",
+    spek: "Intel i7 / laptop gaming",
+    cocokUntuk: ["Gaming", "Edit video & rendering", "Desain 3D & software teknik"],
+    badge: null,
+    tersedia: false,
+    hargaPerHari: null,
+    hargaPromo3Hari: null,
+  },
+  macbook: {
+    label: "MacBook",
+    tagline: "Untuk kreator & pengguna Apple",
+    spek: "Apple MacBook, macOS",
+    cocokUntuk: ["Desain & konten kreatif", "Aplikasi khusus macOS", "Kerja mobile & presentasi"],
+    badge: null,
+    tersedia: false,
+    hargaPerHari: null,
+    hargaPromo3Hari: null,
+  },
 };
 
-const PROMO_3_HARI: Record<Kategori, number> = {
-  i3: 319000,
-  i5: 379000,
-  macbook: 379000,
-};
+export const KATEGORI_LIST = Object.keys(KATEGORI_INFO) as Kategori[];
+
+// Order lama tersimpan sebagai "i3" / "i5"; sekarang keduanya masuk Starter.
+export const KATEGORI_LAMA_STARTER = ["i3", "i5"];
+
+export function normalisasiKategori(kategori: string): Kategori {
+  return KATEGORI_LAMA_STARTER.includes(kategori) ? "starter" : (kategori as Kategori);
+}
 
 export function hitungHarga(kategori: Kategori, durasi: number): number {
-  if (durasi === 3) return PROMO_3_HARI[kategori];
-  return BASE_PRICE[kategori] * durasi;
+  const { hargaPerHari, hargaPromo3Hari } = KATEGORI_INFO[kategori];
+  if (hargaPerHari === null) throw new Error(`Harga ${kategori} belum ditentukan`);
+  if (durasi === 3 && hargaPromo3Hari !== null) return hargaPromo3Hari;
+  return hargaPerHari * durasi;
 }
 
 export function formatRupiah(amount: number): string {
@@ -63,30 +108,6 @@ export function formatTanggalShort(date: Date): string {
     year: "numeric",
   }).format(date);
 }
-
-export const KATEGORI_INFO = {
-  i3: {
-    label: "Laptop i3",
-    spek: "Intel i3, RAM 4–8GB, SSD",
-    cocokUntuk: "Tugas kuliah, Office, Browsing",
-    hargaPerHari: 149000,
-    badge: null,
-  },
-  i5: {
-    label: "Laptop i5",
-    spek: "Intel i5, RAM 4–8GB, SSD",
-    cocokUntuk: "Desain ringan, Multitasking, Presentasi",
-    hargaPerHari: 179000,
-    badge: "Terpopuler",
-  },
-  macbook: {
-    label: "MacBook",
-    spek: "Apple Silicon / i5, RAM 8GB+, SSD",
-    cocokUntuk: "Creative work, macOS ecosystem",
-    hargaPerHari: 179000,
-    badge: null,
-  },
-} as const;
 
 export const JAMINAN_OPTIONS = [
   { id: "ktp", label: "KTP" },

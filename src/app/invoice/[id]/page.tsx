@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import Navbar from "@/components/Navbar";
-import { formatRupiah, formatTanggalShort, WA_NUMBER, buatPesanWA, KATEGORI_INFO, JAMINAN_OPTIONS } from "@/lib/pricing";
+import { formatRupiah, formatTanggalShort, WA_NUMBER, buatPesanWA, KATEGORI_INFO, normalisasiKategori, JAMINAN_OPTIONS } from "@/lib/pricing";
 import type { Kategori } from "@/lib/pricing";
 import { CheckCircle, Download, MessageCircle, CreditCard, ArrowLeft, Laptop } from "lucide-react";
 
@@ -62,7 +62,7 @@ export default function InvoicePage() {
     );
   }
 
-  const info = KATEGORI_INFO[order.kategori];
+  const info = KATEGORI_INFO[normalisasiKategori(order.kategori)];
   const tanggalAmbil = new Date(order.tanggalAmbil);
 
   const handleDownloadPDF = async () => {

@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { supabaseAdmin } from '@/lib/supabase-admin'
 import { cookies } from 'next/headers'
+import { KATEGORI_LAMA_STARTER } from '@/lib/pricing'
 
 async function checkAuth() {
   const c = await cookies()
@@ -19,7 +20,8 @@ export async function GET(req: NextRequest) {
 
   let q = supabaseAdmin.from('orders').select('*').order('created_at', { ascending: false })
   if (status && status !== 'all') q = q.eq('status', status)
-  if (kategori && kategori !== 'all') q = q.eq('kategori', kategori)
+  if (kategori === 'starter') q = q.in('kategori', ['starter', ...KATEGORI_LAMA_STARTER])
+  else if (kategori && kategori !== 'all') q = q.eq('kategori', kategori)
   if (dateFrom) q = q.gte('tanggal_ambil', dateFrom)
   if (dateTo) q = q.lte('tanggal_ambil', dateTo)
 
