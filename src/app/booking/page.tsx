@@ -138,7 +138,7 @@ function Step1({ data, setData }: { data: BookingData; setData: (d: BookingData)
                     )}
                     {isUnavailable && (
                       <span className="bg-purple-100 text-purple-600 text-xs font-bold px-2 py-0.5 rounded-full">
-                        Tidak Tersedia
+                        Full Rent
                       </span>
                     )}
                   </div>

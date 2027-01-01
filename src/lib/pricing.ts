@@ -6,7 +6,7 @@ interface KategoriInfo {
   spek: string;
   cocokUntuk: string[];
   badge: string | null;
-  // false = tampil sebagai "Tidak Tersedia" dan tidak bisa dibooking
+  // false = tampil sebagai "Full Rent" dan tidak bisa dibooking
   tersedia: boolean;
   // null = harga belum ditentukan. Wajib diisi sebelum tersedia: true
   hargaPerHari: number | null;
@@ -15,7 +15,7 @@ interface KategoriInfo {
 
 export const KATEGORI_INFO: Record<Kategori, KategoriInfo> = {
   starter: {
-    label: "Laptop Belajar & Kerja",
+    label: "Laptop Standar",
     tagline: "Untuk siswa, mahasiswa & karyawan",
     spek: "Intel i3 / i5, RAM 4–8GB, SSD",
     cocokUntuk: ["Tugas sekolah, kuliah & skripsi", "Kerja kantor: Word, Excel, PPT", "Browsing, Zoom & presentasi"],
@@ -41,14 +41,14 @@ export const KATEGORI_INFO: Record<Kategori, KategoriInfo> = {
     cocokUntuk: ["Desain & konten kreatif", "Aplikasi khusus macOS", "Kuliah, kerja & presentasi"],
     badge: null,
     tersedia: false,
-    hargaPerHari: null,
-    hargaPromo3Hari: null,
+    hargaPerHari: 179000,
+    hargaPromo3Hari: 379000,
   },
 };
 
 export const KATEGORI_LIST = Object.keys(KATEGORI_INFO) as Kategori[];
 
-// Order lama tersimpan sebagai "i3" / "i5"; sekarang keduanya masuk Laptop Belajar & Kerja (starter).
+// Order lama tersimpan sebagai "i3" / "i5"; sekarang keduanya masuk Laptop Standar (starter).
 export const KATEGORI_LAMA_STARTER = ["i3", "i5"];
 
 export function normalisasiKategori(kategori: string): Kategori {

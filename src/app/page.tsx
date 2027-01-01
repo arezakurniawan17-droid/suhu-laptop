@@ -16,7 +16,7 @@ import {
 const FAQS = [
   {
     q: "Laptop apa saja yang tersedia?",
-    a: "Saat ini tersedia Laptop Belajar & Kerja (Intel i3 / i5) untuk siswa, mahasiswa, dan karyawan. Unit i3 atau i5 serta merk menyesuaikan ketersediaan. Laptop Gaming (i7) dan MacBook saat ini belum tersedia.",
+    a: "Saat ini tersedia Laptop Standar (Intel i3 / i5) untuk siswa, mahasiswa, dan karyawan. Unit i3 atau i5 serta merk menyesuaikan ketersediaan. Laptop Gaming (i7) dan MacBook sedang full rent.",
   },
   {
     q: "Apa saja yang sudah termasuk dalam paket sewa?",
@@ -36,7 +36,7 @@ const FAQS = [
   },
   {
     q: "Apakah ada promo atau diskon?",
-    a: "Ada! Promo 3 hari: Laptop Belajar & Kerja hanya Rp319.000 (hemat Rp128.000) dari harga normal per hari.",
+    a: "Ada! Promo 3 hari: Laptop Standar hanya Rp319.000 (hemat Rp128.000) dari harga normal per hari.",
   },
   {
     q: "Bisakah sewa untuk instansi atau acara?",
@@ -122,7 +122,7 @@ function KategoriCard({ id }: { id: Kategori }) {
             <span className="bg-yellow-400 text-yellow-900 text-xs font-bold px-3 py-1 rounded-full">{info.badge}</span>
           )
         ) : (
-          <span className="bg-purple-100 text-purple-600 text-xs font-bold px-3 py-1 rounded-full">Tidak Tersedia</span>
+          <span className="bg-purple-100 text-purple-600 text-xs font-bold px-3 py-1 rounded-full">Full Rent</span>
         )}
       </div>
 
@@ -156,7 +156,7 @@ function KategoriCard({ id }: { id: Kategori }) {
             )}
           </>
         ) : (
-          <p className="text-sm font-medium text-purple-600">Harga diumumkan saat unit tersedia</p>
+          <p className="text-sm font-medium text-purple-600">Tanya harga ke admin</p>
         )}
       </div>
 
@@ -169,7 +169,7 @@ function KategoriCard({ id }: { id: Kategori }) {
         </Link>
       ) : (
         <div className="w-full text-center py-3 rounded-xl font-semibold text-sm bg-purple-100 text-purple-500">
-          Tidak Tersedia
+          Full Rent
         </div>
       )}
     </div>
@@ -265,7 +265,7 @@ export default function Home() {
                 </div>
                 <div>
                   <p className="font-bold text-yellow-900">Promo Sewa 3 Hari!</p>
-                  <p className="text-yellow-800 text-sm">Laptop Belajar & Kerja cuma Rp319.000, hemat Rp128.000</p>
+                  <p className="text-yellow-800 text-sm">Laptop Standar cuma Rp319.000, hemat Rp128.000</p>
                 </div>
               </div>
               <Link
