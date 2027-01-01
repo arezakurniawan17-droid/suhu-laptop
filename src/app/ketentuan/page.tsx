@@ -1,5 +1,6 @@
 import Link from "next/link";
 import Navbar from "@/components/Navbar";
+import { OUTLET_ALAMAT } from "@/lib/pricing";
 import {
   Shield, Clock, Package, AlertCircle, CreditCard, Lock,
   Scale, Laptop, ArrowLeft
@@ -13,7 +14,7 @@ const SECTIONS = [
       "Layanan sewa laptop hanya tersedia untuk perorangan (Mahasiswa, Karyawan, Guru).",
       "Penyewa wajib berdomisili atau berada di wilayah Bandar Lampung.",
       "Penyewa minimal berusia 17 tahun dan memiliki identitas resmi.",
-      "Pengambilan & pengembalian dilakukan di outlet Sukarame, Bandar Lampung.",
+      `Pengambilan & pengembalian dilakukan di outlet: ${OUTLET_ALAMAT}.`,
       "Jam operasional: Senin–Jumat, 08.00–16.00 WIB.",
       "Booking di luar jam operasional diproses pada hari kerja berikutnya.",
     ],

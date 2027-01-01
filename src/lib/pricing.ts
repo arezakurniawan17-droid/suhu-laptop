@@ -119,6 +119,10 @@ export const JAMINAN_OPTIONS = [
 
 export const WA_NUMBER = "6282182702569";
 
+export const OUTLET_AREA = "Susunan Baru, Bandar Lampung";
+export const OUTLET_ALAMAT = "H6VJ+PGF Susunan Baru, Kota Bandar Lampung, Lampung";
+export const OUTLET_MAPS = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(OUTLET_ALAMAT)}`;
+
 export function buatPesanWA(data: {
   nama: string;
   kategori: string;

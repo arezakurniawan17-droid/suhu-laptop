@@ -7,7 +7,7 @@ import Navbar from "@/components/Navbar";
 import GaleriTestimoni from "@/components/home/GaleriTestimoni";
 import HargaCepat from "@/components/home/HargaCepat";
 import PilihanPaket from "@/components/home/PilihanPaket";
-import { WA_NUMBER } from "@/lib/pricing";
+import { OUTLET_ALAMAT, OUTLET_AREA, OUTLET_MAPS, WA_NUMBER } from "@/lib/pricing";
 
 const INSTAGRAM = "https://www.instagram.com/suhulaptop.lpg/";
 const WA_INSTANSI = `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent("Halo Admin Suhu Laptop, saya ingin tanya tentang sewa laptop untuk instansi")}`;
@@ -48,7 +48,7 @@ const CARA_SEWA = [
   { label: "Atur jadwal", desc: "Tentukan tanggal, jam ambil, dan durasi sewa 1–7 hari." },
   { label: "Isi data", desc: "Lengkapi data diri dan pilih minimal 2 dokumen jaminan." },
   { label: "Bayar QRIS", desc: "Tanda tangan digital, lalu bayar lunas atau DP 50%." },
-  { label: "Ambil laptop", desc: "Datang ke outlet Sukarame dengan dokumen jaminan asli." },
+  { label: "Ambil laptop", desc: `Datang ke outlet ${OUTLET_AREA} dengan dokumen jaminan asli.` },
 ];
 
 // Dibaca saat build: cukup taruh gambar di public/testimoni, lalu deploy.
@@ -80,7 +80,7 @@ export default function Home() {
                 Butuh laptop? Sewa aja.
               </h1>
               <p className="mt-6 max-w-md text-lg text-white/90">
-                Buat tugas, skripsi, atau kerja. Mulai Rp149.000 per hari, sudah dengan charger dan tas. Ambil di Sukarame, Bandar Lampung.
+                Buat tugas, skripsi, atau kerja. Mulai Rp149.000 per hari, sudah dengan charger dan tas. Ambil di {OUTLET_AREA}.
               </p>
               <div className="mt-8 max-w-md">
                 <HargaCepat />
@@ -185,7 +185,12 @@ export default function Home() {
           </div>
           <div className="space-y-2">
             <p className="font-semibold text-white">Outlet</p>
-            <p>Sukarame, Bandar Lampung</p>
+            <p>{OUTLET_ALAMAT}</p>
+            <p>
+              <a href={OUTLET_MAPS} target="_blank" rel="noopener noreferrer" className="font-semibold text-white underline underline-offset-4 hover:text-yellow-300">
+                Buka di Google Maps
+              </a>
+            </p>
             <p>Senin–Jumat, 08.00–16.00 WIB</p>
           </div>
           <div className="flex flex-col items-start gap-2 [&_a:hover]:text-white">

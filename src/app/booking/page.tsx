@@ -8,7 +8,7 @@ import Navbar from "@/components/Navbar";
 import {
   KATEGORI_INFO, KATEGORI_LIST, DURASI_OPTIONS, JAM_OPTIONS, hitungHarga, formatRupiah,
   formatTanggal, formatTanggalShort, hitungTanggalKembali, isWeekday, JAMINAN_OPTIONS,
-  WA_NUMBER, buatPesanWA
+  WA_NUMBER, OUTLET_AREA, buatPesanWA
 } from "@/lib/pricing";
 import type { Kategori } from "@/lib/pricing";
 import {
@@ -608,7 +608,7 @@ function Step4({ data, setData }: { data: BookingData; setData: (d: BookingData)
           })}
         </div>
         <p className="text-xs text-purple-500 bg-purple-50 p-3 rounded-xl">
-          Dokumen asli diserahkan saat pengambilan di outlet Sukarame. Semua dokumen harus atas nama kamu sendiri.
+          Dokumen asli diserahkan saat pengambilan di outlet {OUTLET_AREA}. Semua dokumen harus atas nama kamu sendiri.
         </p>
       </div>
     </div>
