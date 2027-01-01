@@ -67,7 +67,7 @@ export default function AdminLoginPage() {
                   type="email"
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
-                  placeholder="admin@suhulaptop.id"
+                  placeholder="Email admin"
                   required
                   className="w-full pl-10 pr-4 py-3 border-2 border-purple-200 rounded-xl text-purple-900 placeholder-purple-300 focus:outline-none focus:border-purple-500 bg-white"
                 />

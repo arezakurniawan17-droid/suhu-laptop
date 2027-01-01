@@ -1,10 +1,9 @@
 import { NextResponse } from 'next/server'
 import { supabaseAdmin } from '@/lib/supabase-admin'
-import { cookies } from 'next/headers'
+import { isAdmin } from '@/lib/admin-session'
 
 export async function GET() {
-  const c = await cookies()
-  if (c.get('sl_admin_session')?.value !== 'authenticated_suhu_laptop_admin')
+  if (!(await isAdmin()))
     return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
 
   const { data, error } = await supabaseAdmin

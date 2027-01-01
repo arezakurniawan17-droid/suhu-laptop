@@ -1,15 +1,10 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { supabaseAdmin } from '@/lib/supabase-admin'
-import { cookies } from 'next/headers'
+import { isAdmin } from '@/lib/admin-session'
 import { KATEGORI_LAMA_STARTER } from '@/lib/pricing'
 
-async function checkAuth() {
-  const c = await cookies()
-  return c.get('sl_admin_session')?.value === 'authenticated_suhu_laptop_admin'
-}
-
 export async function GET(req: NextRequest) {
-  if (!await checkAuth()) return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
+  if (!(await isAdmin())) return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
 
   const { searchParams } = req.nextUrl
   const status = searchParams.get('status')

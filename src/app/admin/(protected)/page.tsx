@@ -1,4 +1,5 @@
 import { supabaseAdmin } from '@/lib/supabase-admin'
+import { wajibAdmin } from '@/lib/admin-session'
 import AdminDashboardClient from '@/components/AdminDashboardClient'
 
 export const revalidate = 0
@@ -64,6 +65,7 @@ async function getMetrics() {
 }
 
 export default async function AdminPage() {
+  await wajibAdmin()
   const metrics = await getMetrics()
   return <AdminDashboardClient {...metrics} />
 }

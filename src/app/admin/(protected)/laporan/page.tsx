@@ -1,4 +1,5 @@
 import { supabaseAdmin } from '@/lib/supabase-admin'
+import { wajibAdmin } from '@/lib/admin-session'
 import LaporanClient from '@/components/LaporanClient'
 import { normalisasiKategori } from '@/lib/pricing'
 
@@ -58,6 +59,7 @@ async function getLaporan() {
 }
 
 export default async function LaporanPage() {
+  await wajibAdmin()
   const data = await getLaporan()
   return <LaporanClient {...data} />
 }
