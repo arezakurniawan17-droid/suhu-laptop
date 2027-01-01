@@ -16,7 +16,7 @@ import {
 const FAQS = [
   {
     q: "Laptop apa saja yang tersedia?",
-    a: "Saat ini tersedia Laptop Starter (Intel i3 / i5) untuk kuliah, Office, dan tugas ringan. Unit i3 atau i5 serta merk menyesuaikan ketersediaan. Laptop Pro (i7 / gaming) dan MacBook segera hadir.",
+    a: "Saat ini tersedia Laptop Kuliah (Intel i3 / i5) untuk kuliah, Office, dan tugas ringan. Unit i3 atau i5 serta merk menyesuaikan ketersediaan. Laptop Gaming (i7) dan MacBook saat ini belum tersedia.",
   },
   {
     q: "Apa saja yang sudah termasuk dalam paket sewa?",
@@ -36,7 +36,7 @@ const FAQS = [
   },
   {
     q: "Apakah ada promo atau diskon?",
-    a: "Ada! Promo 3 hari: Laptop Starter hanya Rp319.000 (hemat Rp128.000) dari harga normal per hari.",
+    a: "Ada! Promo 3 hari: Laptop Kuliah hanya Rp319.000 (hemat Rp128.000) dari harga normal per hari.",
   },
   {
     q: "Bisakah sewa untuk instansi atau acara?",
@@ -122,7 +122,7 @@ function KategoriCard({ id }: { id: Kategori }) {
             <span className="bg-yellow-400 text-yellow-900 text-xs font-bold px-3 py-1 rounded-full">{info.badge}</span>
           )
         ) : (
-          <span className="bg-purple-100 text-purple-600 text-xs font-bold px-3 py-1 rounded-full">Segera Hadir</span>
+          <span className="bg-purple-100 text-purple-600 text-xs font-bold px-3 py-1 rounded-full">Tidak Tersedia</span>
         )}
       </div>
 
@@ -169,7 +169,7 @@ function KategoriCard({ id }: { id: Kategori }) {
         </Link>
       ) : (
         <div className="w-full text-center py-3 rounded-xl font-semibold text-sm bg-purple-100 text-purple-500">
-          Segera Hadir
+          Tidak Tersedia
         </div>
       )}
     </div>
@@ -265,7 +265,7 @@ export default function Home() {
                 </div>
                 <div>
                   <p className="font-bold text-yellow-900">Promo Sewa 3 Hari!</p>
-                  <p className="text-yellow-800 text-sm">Laptop Starter cuma Rp319.000, hemat Rp128.000</p>
+                  <p className="text-yellow-800 text-sm">Laptop Kuliah cuma Rp319.000, hemat Rp128.000</p>
                 </div>
               </div>
               <Link

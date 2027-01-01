@@ -10,7 +10,7 @@ const geistMono = Geist_Mono({
 export const metadata: Metadata = {
   title: "Suhu Laptop | Sewa Laptop Lampung – Sewa Tanpa Ribet",
   description:
-    "Sewa laptop di Bandar Lampung. Laptop Starter (i3 / i5) untuk kuliah, Office, dan tugas ringan. Proses booking online mudah, tanpa ribet via WhatsApp. Harga mulai Rp149.000/hari.",
+    "Sewa laptop di Bandar Lampung. Laptop Kuliah (i3 / i5) untuk kuliah, Office, dan tugas ringan. Proses booking online mudah, tanpa ribet via WhatsApp. Harga mulai Rp149.000/hari.",
   keywords: "sewa laptop lampung, rental laptop bandar lampung, sewa laptop murah",
   icons: {
     icon: "/favicon-rounded.png",

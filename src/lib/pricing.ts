@@ -6,7 +6,7 @@ interface KategoriInfo {
   spek: string;
   cocokUntuk: string[];
   badge: string | null;
-  // false = tampil sebagai "Segera Hadir" dan tidak bisa dibooking
+  // false = tampil sebagai "Tidak Tersedia" dan tidak bisa dibooking
   tersedia: boolean;
   // null = harga belum ditentukan. Wajib diisi sebelum tersedia: true
   hargaPerHari: number | null;
@@ -15,8 +15,8 @@ interface KategoriInfo {
 
 export const KATEGORI_INFO: Record<Kategori, KategoriInfo> = {
   starter: {
-    label: "Laptop Starter",
-    tagline: "Untuk kuliah & tugas ringan",
+    label: "Laptop Kuliah",
+    tagline: "Untuk kuliah, kantor & tugas ringan",
     spek: "Intel i3 / i5, RAM 4–8GB, SSD",
     cocokUntuk: ["Tugas kuliah & skripsi", "Word, Excel, PowerPoint", "Browsing, Zoom & presentasi"],
     badge: "Ready",
@@ -25,8 +25,8 @@ export const KATEGORI_INFO: Record<Kategori, KategoriInfo> = {
     hargaPromo3Hari: 319000,
   },
   pro: {
-    label: "Laptop Pro",
-    tagline: "Untuk kerja berat & gaming",
+    label: "Laptop Gaming",
+    tagline: "Untuk gaming, desain & kerja berat",
     spek: "Intel i7 / laptop gaming",
     cocokUntuk: ["Gaming", "Edit video & rendering", "Desain 3D & software teknik"],
     badge: null,
@@ -48,7 +48,7 @@ export const KATEGORI_INFO: Record<Kategori, KategoriInfo> = {
 
 export const KATEGORI_LIST = Object.keys(KATEGORI_INFO) as Kategori[];
 
-// Order lama tersimpan sebagai "i3" / "i5"; sekarang keduanya masuk Starter.
+// Order lama tersimpan sebagai "i3" / "i5"; sekarang keduanya masuk Laptop Kuliah (starter).
 export const KATEGORI_LAMA_STARTER = ["i3", "i5"];
 
 export function normalisasiKategori(kategori: string): Kategori {
