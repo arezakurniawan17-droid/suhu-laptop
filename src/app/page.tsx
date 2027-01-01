@@ -2,12 +2,12 @@ import fs from "node:fs";
 import path from "node:path";
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, MessageCircle, Plus } from "lucide-react";
+import { ArrowRight, MapPin, MessageCircle, Plus } from "lucide-react";
 import Navbar from "@/components/Navbar";
 import GaleriTestimoni from "@/components/home/GaleriTestimoni";
 import HargaCepat from "@/components/home/HargaCepat";
 import PilihanPaket from "@/components/home/PilihanPaket";
-import { OUTLET_ALAMAT, OUTLET_AREA, OUTLET_MAPS, WA_NUMBER } from "@/lib/pricing";
+import { OUTLET_ALAMAT, OUTLET_AREA, OUTLET_MAPS, OUTLET_MAPS_EMBED, WA_NUMBER } from "@/lib/pricing";
 
 const INSTAGRAM = "https://www.instagram.com/suhulaptop.lpg/";
 const WA_INSTANSI = `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent("Halo Admin Suhu Laptop, saya ingin tanya tentang sewa laptop untuk instansi")}`;
@@ -170,6 +170,25 @@ export default function Home() {
               ))}
             </div>
           </div>
+        </section>
+
+        {/* LOKASI */}
+        <section id="lokasi" className="grid scroll-mt-16 bg-purple-50 lg:grid-cols-[2fr_3fr]">
+          <div className="flex flex-col justify-center px-4 py-16 sm:px-6 lg:py-24 lg:pl-[max(1.5rem,calc((100vw-72rem)/2))] lg:pr-12">
+            <h2 className="font-heading text-4xl font-bold tracking-tight sm:text-5xl">Ambil di sini</h2>
+            <p className="mt-4 text-lg">{OUTLET_ALAMAT}</p>
+            <p className="mt-2 text-purple-900/80">Senin–Jumat, 08.00–16.00 WIB</p>
+            <a href={OUTLET_MAPS} target="_blank" rel="noopener noreferrer" className="mt-8 inline-flex h-13 items-center gap-2 self-start rounded-xl bg-purple-600 px-6 font-semibold text-white transition-colors hover:bg-purple-700">
+              <MapPin className="h-5 w-5" /> Buka di Google Maps
+            </a>
+          </div>
+          <iframe
+            src={OUTLET_MAPS_EMBED}
+            title="Peta lokasi outlet Suhu Laptop"
+            loading="lazy"
+            referrerPolicy="no-referrer-when-downgrade"
+            className="h-96 w-full border-0 bg-purple-100 lg:h-full lg:min-h-[30rem]"
+          />
         </section>
       </main>
 

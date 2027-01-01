@@ -120,8 +120,11 @@ export const JAMINAN_OPTIONS = [
 export const WA_NUMBER = "6282182702569";
 
 export const OUTLET_AREA = "Susunan Baru, Bandar Lampung";
-export const OUTLET_ALAMAT = "H6VJ+PGF Susunan Baru, Kota Bandar Lampung, Lampung";
-export const OUTLET_MAPS = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(OUTLET_ALAMAT)}`;
+export const OUTLET_ALAMAT = "Susunan Baru, Kec. Tanjung Karang Barat, Kota Bandar Lampung";
+// Titik outlet di Google Maps (plus code)
+const OUTLET_TITIK = encodeURIComponent("H6VJ+PGF Susunan Baru, Kota Bandar Lampung, Lampung");
+export const OUTLET_MAPS = `https://www.google.com/maps/search/?api=1&query=${OUTLET_TITIK}`;
+export const OUTLET_MAPS_EMBED = `https://www.google.com/maps?q=${OUTLET_TITIK}&z=16&hl=id&output=embed`;
 
 export function buatPesanWA(data: {
   nama: string;

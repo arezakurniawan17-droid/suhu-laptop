@@ -10,6 +10,7 @@ const LINKS = [
   { href: "/#paket", label: "Paket & harga" },
   { href: "/#cara-sewa", label: "Cara sewa" },
   { href: "/#testimoni", label: "Testimoni" },
+  { href: "/#lokasi", label: "Lokasi" },
   { href: "/#faq", label: "FAQ" },
 ];
 
