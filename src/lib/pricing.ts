@@ -93,11 +93,6 @@ export function tanggalISO(date: Date): string {
   return `${String(date.getFullYear()).padStart(4, "0")}-${dua(date.getMonth() + 1)}-${dua(date.getDate())}`;
 }
 
-export function isWeekday(date: Date): boolean {
-  const day = date.getDay();
-  return day !== 0 && day !== 6;
-}
-
 export function formatTanggal(date: Date): string {
   return new Intl.DateTimeFormat("id-ID", {
     weekday: "long",

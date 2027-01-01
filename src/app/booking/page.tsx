@@ -8,7 +8,7 @@ import { ADMIN_AKTIF } from "@/lib/config";
 import Navbar from "@/components/Navbar";
 import {
   KATEGORI_INFO, KATEGORI_LIST, DURASI_OPTIONS, JAM_OPTIONS, hitungHarga, formatRupiah,
-  formatTanggal, formatTanggalShort, hitungTanggalKembali, isWeekday, tanggalISO, JAMINAN_OPTIONS,
+  formatTanggal, formatTanggalShort, hitungTanggalKembali, tanggalISO, JAMINAN_OPTIONS,
   WA_NUMBER, OUTLET_AREA, buatPesanWA
 } from "@/lib/pricing";
 import type { Kategori } from "@/lib/pricing";
@@ -173,11 +173,6 @@ function Step2({ data, setData }: { data: BookingData; setData: (d: BookingData)
   const minDate = new Date(today);
   minDate.setDate(minDate.getDate() + 1);
 
-  // Find next valid weekday
-  while (!isWeekday(minDate)) {
-    minDate.setDate(minDate.getDate() + 1);
-  }
-
   const minDateStr = tanggalISO(minDate);
   // Teks di kolom tanggal disimpan terpisah, karena selama diketik nilainya bisa kosong atau belum lengkap.
   const [teksTanggal, setTeksTanggal] = useState(data.tanggalAmbil ? tanggalISO(data.tanggalAmbil) : "");
@@ -191,8 +186,6 @@ function Step2({ data, setData }: { data: BookingData; setData: (d: BookingData)
       ? ""
       : val < minDateStr
       ? `Tanggal paling cepat ${formatTanggalShort(minDate)}.`
-      : !isWeekday(d)
-      ? "Sabtu dan Minggu kami tutup. Pilih Senin–Jumat."
       : "";
     setErrorTanggal(error);
     setData({ ...data, tanggalAmbil: lengkap && !error ? d : null });
@@ -201,8 +194,6 @@ function Step2({ data, setData }: { data: BookingData; setData: (d: BookingData)
   const tanggalKembali = data.tanggalAmbil && data.jamAmbil && data.durasi
     ? hitungTanggalKembali(data.tanggalAmbil, data.jamAmbil, data.durasi)
     : null;
-
-  const returnIsWeekend = tanggalKembali && !isWeekday(tanggalKembali.tanggal);
 
   return (
     <div className="flex flex-col gap-6">
@@ -226,7 +217,7 @@ function Step2({ data, setData }: { data: BookingData; setData: (d: BookingData)
           className="w-full border-2 border-purple-200 rounded-xl px-4 py-3 text-purple-900 focus:outline-none focus:border-purple-500 bg-white font-medium cursor-pointer"
         />
         <p className="text-xs text-purple-400">
-          Hanya Senin–Jumat. Minimal H+1 dari hari ini.
+          Buka setiap hari, termasuk Sabtu dan Minggu. Booking paling lambat sehari sebelum ambil.
         </p>
         {errorTanggal && (
           <div className="flex items-center gap-2 text-red-600 text-xs bg-red-50 p-3 rounded-xl">
@@ -292,28 +283,15 @@ function Step2({ data, setData }: { data: BookingData; setData: (d: BookingData)
 
       {/* Return date preview */}
       {tanggalKembali && (
-        <div className={`rounded-2xl p-4 border-2 ${
-          returnIsWeekend ? "bg-orange-50 border-orange-200" : "bg-green-50 border-green-200"
-        }`}>
+        <div className="rounded-2xl p-4 border-2 bg-green-50 border-green-200">
           <div className="flex items-start gap-3">
-            <div className={`w-8 h-8 rounded-lg flex items-center justify-center flex-shrink-0 ${
-              returnIsWeekend ? "bg-orange-100" : "bg-green-100"
-            }`}>
-              {returnIsWeekend ? (
-                <AlertCircle className="w-4 h-4 text-orange-600" />
-              ) : (
-                <CheckCircle className="w-4 h-4 text-green-600" />
-              )}
+            <div className="w-8 h-8 rounded-lg flex items-center justify-center flex-shrink-0 bg-green-100">
+              <CheckCircle className="w-4 h-4 text-green-600" />
             </div>
             <div>
-              <p className={`font-semibold text-sm ${returnIsWeekend ? "text-orange-800" : "text-green-800"}`}>
+              <p className="font-semibold text-sm text-green-800">
                 Pengembalian: {formatTanggalShort(tanggalKembali.tanggal)} pukul {tanggalKembali.jam} WIB
               </p>
-              {returnIsWeekend && (
-                <p className="text-orange-600 text-xs mt-1">
-                  Hari kembali jatuh di akhir pekan. Pastikan koordinasi dengan admin.
-                </p>
-              )}
             </div>
           </div>
         </div>
@@ -1218,7 +1196,7 @@ function BookingForm() {
     switch (step) {
       case 0: return !!data.kategori;
       case 1:
-        return !!data.tanggalAmbil && isWeekday(data.tanggalAmbil) && !!data.jamAmbil && !!data.durasi;
+        return !!data.tanggalAmbil && !!data.jamAmbil && !!data.durasi;
       case 2: return true;
       case 3:
         return !!(

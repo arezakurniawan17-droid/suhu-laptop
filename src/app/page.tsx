@@ -182,7 +182,7 @@ export default function Home() {
             <h2 className="font-heading text-4xl font-bold tracking-tight sm:text-5xl">Ambil di sini</h2>
             <p className="mt-4 text-lg">{OUTLET_AREA}</p>
             <p className="mt-2 text-purple-900/80">Laptop diambil dan dikembalikan sendiri di sini. Kami tidak melayani antar.</p>
-            <p className="mt-2 text-purple-900/80">Senin–Jumat, 08.00–16.00 WIB</p>
+            <p className="mt-2 text-purple-900/80">Setiap hari, 08.00–16.00 WIB</p>
             <a href={OUTLET_MAPS} target="_blank" rel="noopener noreferrer" className="mt-8 inline-flex h-13 items-center gap-2 self-start rounded-xl bg-purple-600 px-6 font-semibold text-white transition-colors hover:bg-purple-700">
               <MapPin className="h-5 w-5" /> Buka di Google Maps
             </a>
@@ -215,7 +215,7 @@ export default function Home() {
                 Buka di Google Maps
               </a>
             </p>
-            <p>Senin–Jumat, 08.00–16.00 WIB</p>
+            <p>Setiap hari, 08.00–16.00 WIB</p>
           </div>
           <div className="flex flex-col items-start gap-2 [&_a:hover]:text-white">
             <p className="font-semibold text-white">Kontak</p>

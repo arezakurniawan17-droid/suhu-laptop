@@ -16,8 +16,9 @@ const SECTIONS = [
       "Penyewa minimal berusia 17 tahun dan memiliki identitas resmi.",
       `Pengambilan & pengembalian dilakukan sendiri oleh penyewa di lokasi kami: ${OUTLET_AREA}.`,
       "Kami tidak melayani antar atau jemput laptop.",
-      "Jam operasional: Senin–Jumat, 08.00–16.00 WIB.",
-      "Booking di luar jam operasional diproses pada hari kerja berikutnya.",
+      "Jam operasional: Setiap hari, 08.00–16.00 WIB.",
+      "Booking paling lambat sehari sebelum pengambilan. Jam ambil 08.00–15.00 WIB.",
+      "Booking di luar jam operasional diproses pada hari berikutnya.",
     ],
   },
   {
@@ -140,7 +141,7 @@ export default function KetentuanPage() {
             <p className="text-purple-200 text-xs mb-2">Pertanyaan & Informasi</p>
             <p className="font-bold text-lg mb-1">Hubungi Admin Kami</p>
             <p className="text-purple-200 text-sm mb-4">
-              Jam operasional: Senin–Jumat, 08.00–16.00 WIB
+              Jam operasional: Setiap hari, 08.00–16.00 WIB
             </p>
             <a
               href="https://wa.me/6282182702569"
