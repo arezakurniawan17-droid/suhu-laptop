@@ -106,7 +106,7 @@ export default function InvoicePage() {
       addLine("No. HP", order.noHp);
       addLine("Username IG", "@" + order.usernameIg);
       addLine("Profesi", order.profesi);
-      addLine("Nama Instansi", order.namaInstansi);
+      addLine("Instansi / Keperluan", order.namaInstansi);
       addLine("No. HP Darurat", order.noHpDarurat);
       y += 2;
       doc.setFont("helvetica", "bold");

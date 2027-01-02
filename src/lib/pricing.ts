@@ -110,6 +110,17 @@ export function formatTanggalShort(date: Date): string {
   }).format(date);
 }
 
+// Pilihan profesi di form booking. `tanya` jadi label kolom di bawahnya.
+export const PROFESI = [
+  { nama: "Pelajar", tanya: "Nama sekolah", contoh: "Misal: SMA Negeri 1 Bandar Lampung" },
+  { nama: "Mahasiswa", tanya: "Nama kampus", contoh: "Misal: Universitas Lampung" },
+  { nama: "Karyawan", tanya: "Nama tempat kerja", contoh: "Misal: PT ABC" },
+  { nama: "Guru / Dosen", tanya: "Nama sekolah atau kampus", contoh: "Misal: SMP Negeri 2 Bandar Lampung" },
+  { nama: "Wirausaha / Freelancer", tanya: "Nama atau bidang usaha", contoh: "Misal: Desain grafis" },
+  { nama: "Pencari kerja", tanya: "Tes atau melamar di mana?", contoh: "Misal: Tes CPNS, interview online PT ABC" },
+  { nama: "Lainnya", tanya: "Laptopnya buat keperluan apa?", contoh: "Misal: Acara keluarga" },
+];
+
 export const JAMINAN_OPTIONS = [
   { id: "ktp", label: "KTP" },
   { id: "sim_a", label: "SIM A" },

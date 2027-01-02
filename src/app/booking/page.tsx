@@ -9,7 +9,7 @@ import Navbar from "@/components/Navbar";
 import {
   KATEGORI_INFO, KATEGORI_LIST, DURASI_OPTIONS, JAM_OPTIONS, hitungHarga, formatRupiah,
   formatTanggal, formatTanggalShort, hitungTanggalKembali, tanggalISO, JAMINAN_OPTIONS,
-  WA_NUMBER, OUTLET_AREA, buatPesanWA
+  WA_NUMBER, OUTLET_AREA, buatPesanWA, PROFESI
 } from "@/lib/pricing";
 import type { Kategori } from "@/lib/pricing";
 import {
@@ -438,6 +438,7 @@ function Step3({ data, setData }: { data: BookingData; setData: (d: BookingData)
 
 // ── STEP 4: Form Data ──────────────────────────────────────────
 function Step4({ data, setData }: { data: BookingData; setData: (d: BookingData) => void }) {
+  const profesi = PROFESI.find((p) => p.nama === data.profesi);
   const toggleJaminan = (id: string) => {
     const cur = data.jaminan;
     setData({
@@ -536,29 +537,31 @@ function Step4({ data, setData }: { data: BookingData; setData: (d: BookingData)
           </label>
           <select
             value={data.profesi}
-            onChange={(e) => setData({ ...data, profesi: e.target.value })}
+            onChange={(e) => setData({ ...data, profesi: e.target.value, namaInstansi: "" })}
             className="w-full border-2 border-purple-200 rounded-xl px-4 py-3 text-purple-900 focus:outline-none focus:border-purple-500 bg-white cursor-pointer appearance-none"
           >
             <option value="">-- Pilih profesi --</option>
-            <option value="Mahasiswa">Mahasiswa</option>
-            <option value="Karyawan">Karyawan</option>
-            <option value="Guru">Guru</option>
+            {PROFESI.map((p) => (
+              <option key={p.nama} value={p.nama}>{p.nama}</option>
+            ))}
           </select>
         </div>
 
-        {/* Nama Instansi */}
-        <div>
-          <label className="block text-sm font-semibold text-purple-800 mb-1.5">
-            Nama Instansi / Kampus / Kantor <span className="text-red-500">*</span>
+        {/* Instansi atau keperluan, tergantung profesi */}
+        {profesi && <div>
+          <label htmlFor="instansi" className="block text-sm font-semibold text-purple-800 mb-1.5">
+            {profesi.tanya} <span className="text-red-500">*</span>
           </label>
           <input
+            id="instansi"
             type="text"
+            maxLength={60}
             value={data.namaInstansi}
             onChange={(e) => setData({ ...data, namaInstansi: e.target.value })}
-            placeholder="Misal: Universitas Lampung, PT ABC, SMA Negeri 1..."
+            placeholder={profesi.contoh}
             className="w-full border-2 border-purple-200 rounded-xl px-4 py-3 text-purple-900 placeholder-purple-300 focus:outline-none focus:border-purple-500 bg-white"
           />
-        </div>
+        </div>}
       </div>
 
       {/* Jaminan */}
@@ -933,7 +936,7 @@ function Step6({ data }: { data: BookingData }) {
       addLine("No. HP", data.noHp);
       addLine("Username IG", "@" + data.usernameIg);
       addLine("Profesi", data.profesi);
-      addLine("Nama Instansi", data.namaInstansi);
+      addLine("Instansi / Keperluan", data.namaInstansi);
       addLine("No. HP Darurat", data.noHpDarurat);
 
       doc.setFontSize(9);

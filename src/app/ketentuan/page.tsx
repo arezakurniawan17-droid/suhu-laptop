@@ -11,7 +11,7 @@ const SECTIONS = [
     icon: Shield,
     title: "1. Ketentuan Umum",
     items: [
-      "Layanan sewa laptop hanya tersedia untuk perorangan (Mahasiswa, Karyawan, Guru).",
+      "Terbuka untuk pelajar, mahasiswa, karyawan, guru, wirausaha, pencari kerja, dan umum.",
       "Penyewa wajib berdomisili atau berada di wilayah Bandar Lampung.",
       "Penyewa minimal berusia 17 tahun dan memiliki identitas resmi.",
       `Pengambilan & pengembalian dilakukan sendiri oleh penyewa di lokasi kami: ${OUTLET_AREA}.`,
