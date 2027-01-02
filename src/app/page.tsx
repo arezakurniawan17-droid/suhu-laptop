@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, MapPin, MessageCircle, Plus } from "lucide-react";
+import Laptop3D from "@/components/Laptop3D";
 import Navbar from "@/components/Navbar";
 import HargaCepat from "@/components/home/HargaCepat";
 import PilihanPaket from "@/components/home/PilihanPaket";
@@ -60,7 +61,7 @@ export default function Home() {
       <Navbar />
       <main className="text-purple-950">
         {/* HERO */}
-        <section className="bg-purple-600 text-white">
+        <section className="overflow-x-clip bg-purple-600 text-white">
           <div className="mx-auto grid max-w-[75rem] gap-10 px-4 pb-12 pt-28 sm:px-6 lg:min-h-[min(100svh,860px)] lg:grid-cols-2 lg:items-center lg:gap-16 lg:pb-16">
             <div>
               <h1 className="font-heading text-[clamp(3rem,8vw,5.5rem)] font-extrabold leading-[0.95] tracking-tight">
@@ -69,11 +70,15 @@ export default function Home() {
               <p className="mt-6 max-w-md text-lg text-white/90">
                 Buat tugas, skripsi, atau kerja. Mulai Rp149.000 per hari, sudah dengan charger dan tas. Ambil sendiri di {OUTLET_AREA}.
               </p>
-              <div className="mt-8 max-w-md">
+              <div className="relative mt-10 max-w-md">
                 <HargaCepat />
+                <Laptop3D arah={-1} className="absolute! -right-1 -top-[4.4em] text-[9px] sm:-right-8 sm:text-[11px]" />
               </div>
             </div>
-            <SlideHero />
+            <div className="relative">
+              <SlideHero />
+              <Laptop3D mulai={-3} className="absolute! -right-1 -top-[3.4em] text-[9px] lg:-right-2 xl:-right-6 lg:-top-[4.6em] lg:text-[12px]" />
+            </div>
           </div>
         </section>
 
@@ -126,7 +131,7 @@ export default function Home() {
         </section>
 
         {/* INSTANSI */}
-        <section className="grid bg-yellow-300 lg:grid-cols-2">
+        <section className="relative grid bg-yellow-300 lg:grid-cols-2">
           <div className="relative min-h-72 lg:min-h-[30rem]">
             <Image src="/foto/instansi.jpg" alt="Dua orang bekerja di depan komputer kantor" fill sizes="(min-width: 1024px) 50vw, 100vw" className="object-cover" />
           </div>
@@ -137,6 +142,7 @@ export default function Home() {
               <MessageCircle className="h-5 w-5" /> Chat untuk instansi
             </a>
           </div>
+          <Laptop3D mulai={-5} className="absolute! bottom-6 right-4 text-[9px] lg:bottom-6 lg:right-8 lg:text-[13px]" />
         </section>
 
         {/* FAQ */}

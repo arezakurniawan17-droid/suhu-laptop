@@ -41,7 +41,7 @@ export default function SlideHero() {
         </figure>
       ))}
 
-      <div className="absolute inset-x-4 top-1 flex gap-1.5">
+      <div className="absolute left-4 right-28 top-1 flex gap-1.5">
         {SLIDE.map((t, i) => (
           <button
             key={t.src}

@@ -215,3 +215,23 @@ canvas {
 ::-webkit-scrollbar-track { background: #f3e8ff; }
 ::-webkit-scrollbar-thumb { background: #a78bfa; border-radius: 3px; }
 ::-webkit-scrollbar-thumb:hover { background: #7c3aed; }
+
+/* Laptop 3D hiasan (src/components/Laptop3D.tsx). Hanya transform yang dianimasikan. */
+.laptop3d { width: 10em; height: 9em; perspective: 60em; pointer-events: none; animation: laptop-apung 5s ease-in-out var(--mulai) infinite alternate; }
+.laptop3d * { position: absolute; }
+.laptop3d-badan, .laptop3d-tutup { transform-style: preserve-3d; }
+.laptop3d-badan { left: 0; top: 6em; width: 10em; height: 0; transform-origin: 50% 0 3em; transform: rotateX(-24deg) rotateY(calc(var(--arah) * 28deg)); animation: laptop-putar 7s ease-in-out var(--mulai) infinite alternate; }
+.laptop3d-tutup { left: 0; top: -6.4em; width: 10em; height: 6.4em; transform-origin: 50% 100%; transform: rotateX(14deg); animation: laptop-buka 1.4s cubic-bezier(0.16, 1, 0.3, 1) 0.3s backwards; }
+.laptop3d-punggung, .laptop3d-layar { inset: 0; border-radius: 0.5em 0.5em 0 0; }
+.laptop3d-punggung { background: #b9aee0; transform: translateZ(-0.3em); }
+.laptop3d-layar { display: grid; place-items: center; background: #793eff; border: 0.35em solid #170a36; }
+.laptop3d-layar svg { position: static; height: 3.6em; }
+.laptop3d-alas { left: 0; top: 0; width: 10em; height: 6.8em; border-radius: 0 0 0.5em 0.5em; background: #ece7fb; transform-origin: 50% 0; transform: rotateX(90deg); }
+.laptop3d-alas i { left: 0.7em; right: 0.7em; top: 0.6em; height: 3.2em; border-radius: 0.2em; background: repeating-linear-gradient(90deg, transparent 0 0.58em, #ece7fb 0.58em 0.72em), repeating-linear-gradient(#170a36 0 0.66em, #ece7fb 0.66em 0.8em); }
+.laptop3d-alas b { left: 3.3em; top: 4.3em; width: 3.4em; height: 2em; border-radius: 0.25em; background: #cfc5ee; }
+.laptop3d-depan { left: 0; top: 0; width: 10em; height: 0.45em; border-radius: 0 0 0.3em 0.3em; background: #b9aee0; transform: translateZ(6.8em); }
+.laptop3d-samping { left: 0; top: 0; width: 6.8em; height: 0.45em; background: #a497d3; transform-origin: 0 0; transform: rotateY(-90deg); }
+.laptop3d-kanan { left: 10em; }
+@keyframes laptop-apung { from { transform: translateY(0.45em); } to { transform: translateY(-0.45em); } }
+@keyframes laptop-putar { to { transform: rotateX(-18deg) rotateY(calc(var(--arah) * -32deg)); } }
+@keyframes laptop-buka { from { transform: rotateX(-86deg); } }
