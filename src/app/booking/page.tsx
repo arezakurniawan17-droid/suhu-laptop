@@ -3,8 +3,7 @@
 import { Suspense, useState, useRef, useEffect, useCallback } from "react";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
-import { supabase } from "@/lib/supabase";
-import { ADMIN_AKTIF } from "@/lib/config";
+import { simpanBooking } from "./aksi";
 import Navbar from "@/components/Navbar";
 import {
   KATEGORI_INFO, KATEGORI_LIST, DURASI_OPTIONS, JAM_OPTIONS, hitungHarga, formatRupiah,
@@ -831,49 +830,36 @@ function Step6({ data }: { data: BookingData }) {
   const bayarSekarang = isDP ? dp : total;
   const tanggalKembali = hitungTanggalKembali(data.tanggalAmbil, data.jamAmbil, data.durasi);
 
-  const simpanOrder = async (): Promise<boolean> => {
+  // Dibatasi 6 detik: penyewa tetap harus sampai ke WhatsApp walau server sedang lambat.
+  const simpanOrder = async (): Promise<boolean | undefined> => {
     if (tersimpan.current) return true;
-    // ID dibuat di sini karena pengunjung tidak punya izin membaca tabel orders.
-    const order = {
-      id: orderId,
-      nama: data.nama,
-      no_hp: data.noHp,
-      username_ig: data.usernameIg,
-      profesi: data.profesi,
-      nama_instansi: data.namaInstansi,
-      alamat: data.alamat,
-      no_hp_darurat: data.noHpDarurat,
-      kategori: data.kategori,
-      tanggal_ambil: tanggalISO(data.tanggalAmbil!),
-      jam_ambil: data.jamAmbil + ":00",
-      durasi_hari: data.durasi,
-      tanggal_kembali: tanggalISO(tanggalKembali.tanggal),
-      jam_kembali: tanggalKembali.jam + ":00",
-      jaminan: data.jaminan,
-      total_bayar: total,
-      status: "pending",
-      ttd_base64: data.ttdBase64 || null,
-    };
-    try {
-      let { error } = await supabase
-        .from("orders")
-        .insert({ ...order, jumlah: data.jumlah, metode_bayar: data.metodeBayar, dp_bayar: isDP ? dp : null });
-      // PGRST204: kolom jumlah/metode_bayar/dp_bayar belum ada di database. Order tetap harus masuk.
-      if (error?.code === "PGRST204") ({ error } = await supabase.from("orders").insert(order));
-      // 23505: ID sudah ada, berarti percobaan sebelumnya sebenarnya berhasil.
-      if (error && error.code !== "23505") throw error;
-      tersimpan.current = true;
-    } catch (err) {
-      console.error("Save order error:", err);
-    }
-    return tersimpan.current;
+    const hasil = await Promise.race([
+      simpanBooking({
+        id: orderId,
+        nama: data.nama,
+        noHp: data.noHp,
+        usernameIg: data.usernameIg,
+        instansi: `${data.profesi}, ${data.namaInstansi}`,
+        alamat: data.alamat,
+        noHpDarurat: data.noHpDarurat,
+        kategori: data.kategori!,
+        jumlah: data.jumlah,
+        durasi: data.durasi,
+        tanggalAmbil: tanggalISO(data.tanggalAmbil!),
+        jamAmbil: data.jamAmbil,
+        rencanaBayar: isDP ? "booking" : "lunas",
+      }).catch(() => "gagal" as const),
+      new Promise<"gagal">((selesai) => setTimeout(() => selesai("gagal"), 6000)),
+    ]);
+    tersimpan.current = hasil === "tersimpan";
+    return hasil === "nonaktif" ? undefined : tersimpan.current;
   };
 
   const handleSaveAndWA = async () => {
     setLoading(true);
     // Dibuka sebelum menunggu server, supaya tidak diblokir sebagai popup.
     const tab = window.open("", "_blank");
-    const berhasil = ADMIN_AKTIF ? await simpanOrder() : undefined;
+    const berhasil = await simpanOrder();
     setGagalSimpan(berhasil === false);
 
     try {
