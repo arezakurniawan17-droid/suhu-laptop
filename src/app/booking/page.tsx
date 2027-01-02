@@ -1111,7 +1111,7 @@ function Step6({ data }: { data: BookingData }) {
         <p className="font-bold text-purple-800 mb-1">Scan QRIS untuk Bayar</p>
         <p className="text-purple-400 text-xs mb-4">Simpan QRIS, lalu unggah di aplikasi m-banking atau dompet digital. Pastikan nama penerimanya TEMAN LAPTOP.</p>
         <div className="flex flex-col items-center gap-3 mb-4">
-          <img src="/qris-teman-laptop-kode.png" alt="QRIS atas nama TEMAN LAPTOP" width={494} height={620} className="h-auto w-72 max-w-full rounded-xl border border-purple-100 shadow-sm" />
+          <img src="/qris-teman-laptop.jpg" alt="QRIS atas nama TEMAN LAPTOP" width={874} height={1240} className="-mx-5 h-auto w-[calc(100%+2.5rem)] max-w-none border-y border-purple-100 sm:mx-0 sm:w-full sm:max-w-lg sm:rounded-xl sm:border" />
           <a href="/qris-teman-laptop.jpg" download="QRIS-Teman-Laptop.jpg" className="inline-flex items-center gap-2 rounded-xl border-2 border-purple-200 px-4 py-2.5 text-sm font-semibold text-purple-800 transition-colors hover:bg-purple-50">
             <Download className="w-4 h-4" /> Simpan QRIS
           </a>
