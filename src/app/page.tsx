@@ -10,7 +10,7 @@ import SlideHero from "@/components/home/SlideHero";
 import SlideTestimoni from "@/components/home/SlideTestimoni";
 import { OUTLET_AREA, OUTLET_MAPS, OUTLET_MAPS_EMBED, WA_NUMBER } from "@/lib/pricing";
 
-const INSTAGRAM = "https://www.instagram.com/suhulaptop.lpg/";
+const INSTAGRAM = "https://www.instagram.com/temanlaptop.lampung/";
 const WA_INSTANSI = `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent("Halo Admin Teman Laptop, saya ingin tanya tentang sewa laptop untuk instansi")}`;
 
 const FAQS = [
@@ -209,7 +209,7 @@ export default function Home() {
           <div className="flex flex-col items-start gap-2 [&_a:hover]:text-white">
             <p className="font-semibold text-white">Kontak</p>
             <a href={`https://wa.me/${WA_NUMBER}`} target="_blank" rel="noopener noreferrer">WhatsApp 082182702569</a>
-            <a href={INSTAGRAM} target="_blank" rel="noopener noreferrer">Instagram @suhulaptop.lpg</a>
+            <a href={INSTAGRAM} target="_blank" rel="noopener noreferrer">Instagram @temanlaptop.lampung</a>
             <Link href="/ketentuan">Ketentuan sewa</Link>
           </div>
         </div>

@@ -5,7 +5,7 @@ import { useState } from "react";
 import { Pause, Play } from "lucide-react";
 import { TESTIMONI } from "@/lib/testimoni";
 
-const SLIDE = TESTIMONI.slice(0, 4);
+const SLIDE = TESTIMONI.slice(0, 5);
 
 export default function SlideHero() {
   const [aktif, setAktif] = useState(0);
