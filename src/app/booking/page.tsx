@@ -1109,9 +1109,12 @@ function Step6({ data }: { data: BookingData }) {
       {/* QRIS */}
       <div className="bg-white border-2 border-purple-200 rounded-2xl p-5 text-center">
         <p className="font-bold text-purple-800 mb-1">Scan QRIS untuk Bayar</p>
-        <p className="text-purple-400 text-xs mb-4">Screenshot lalu buka aplikasi dompet digital / m-banking</p>
-        <div className="flex justify-center mb-4">
-          <img src="/qris.jpg" alt="QRIS Teman Laptop" className="w-56 h-56 object-contain rounded-xl border border-purple-100 shadow-sm" />
+        <p className="text-purple-400 text-xs mb-4">Simpan QRIS, lalu unggah di aplikasi m-banking atau dompet digital. Pastikan nama penerimanya TEMAN LAPTOP.</p>
+        <div className="flex flex-col items-center gap-3 mb-4">
+          <img src="/qris-teman-laptop-kode.png" alt="QRIS atas nama TEMAN LAPTOP" width={494} height={620} className="h-auto w-72 max-w-full rounded-xl border border-purple-100 shadow-sm" />
+          <a href="/qris-teman-laptop.jpg" download="QRIS-Teman-Laptop.jpg" className="inline-flex items-center gap-2 rounded-xl border-2 border-purple-200 px-4 py-2.5 text-sm font-semibold text-purple-800 transition-colors hover:bg-purple-50">
+            <Download className="w-4 h-4" /> Simpan QRIS
+          </a>
         </div>
         <div className={`rounded-xl px-4 py-3 inline-block ${isDP ? "bg-green-50" : "bg-purple-50"}`}>
           <p className={`text-xs font-medium mb-0.5 ${isDP ? "text-green-600" : "text-purple-600"}`}>
