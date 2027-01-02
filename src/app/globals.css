@@ -202,6 +202,8 @@ canvas {
 @keyframes harga-masuk {
   from { opacity: 0; transform: translateY(0.4em); }
 }
+@keyframes slide-jalan { from { transform: scaleX(0); } }
+.slide-jalan { animation: slide-jalan 5s linear both; }
 .harga-masuk { animation: harga-masuk 0.25s ease-out; }
 
 @media (prefers-reduced-motion: reduce) {

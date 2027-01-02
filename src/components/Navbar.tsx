@@ -8,8 +8,8 @@ import { WA_NUMBER } from "@/lib/pricing";
 
 const LINKS = [
   { href: "/#paket", label: "Paket & harga" },
-  { href: "/#cara-sewa", label: "Cara sewa" },
   { href: "/#testimoni", label: "Testimoni" },
+  { href: "/#cara-sewa", label: "Cara sewa" },
   { href: "/#lokasi", label: "Lokasi" },
   { href: "/#faq", label: "FAQ" },
 ];

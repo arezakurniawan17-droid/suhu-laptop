@@ -1,12 +1,11 @@
-import fs from "node:fs";
-import path from "node:path";
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, MapPin, MessageCircle, Plus } from "lucide-react";
 import Navbar from "@/components/Navbar";
-import GaleriTestimoni from "@/components/home/GaleriTestimoni";
 import HargaCepat from "@/components/home/HargaCepat";
 import PilihanPaket from "@/components/home/PilihanPaket";
+import SlideHero from "@/components/home/SlideHero";
+import SlideTestimoni from "@/components/home/SlideTestimoni";
 import { OUTLET_AREA, OUTLET_MAPS, OUTLET_MAPS_EMBED, WA_NUMBER } from "@/lib/pricing";
 
 const INSTAGRAM = "https://www.instagram.com/suhulaptop.lpg/";
@@ -55,30 +54,14 @@ const CARA_SEWA = [
   { label: "Ambil laptop", desc: `Ambil sendiri di lokasi kami, ${OUTLET_AREA}. Bawa dokumen jaminan asli.` },
 ];
 
-// Dibaca saat build: cukup taruh gambar di public/testimoni, lalu deploy.
-function ambilTestimoni(): string[] {
-  const folder = path.join(process.cwd(), "public", "testimoni");
-  if (!fs.existsSync(folder)) return [];
-  return fs
-    .readdirSync(folder)
-    .filter((f) => /\.(jpe?g|png|webp)$/i.test(f))
-    .sort((a, b) => a.localeCompare(b, "id", { numeric: true }))
-    .map((f) => `/testimoni/${encodeURIComponent(f)}`);
-}
-
 export default function Home() {
-  const testimoni = ambilTestimoni();
-
   return (
     <>
       <Navbar />
       <main className="text-purple-950">
         {/* HERO */}
-        <section className="relative isolate overflow-hidden bg-purple-600 text-white">
-          <div className="absolute inset-y-0 right-0 -z-10 hidden w-[52%] lg:block">
-            <Image src="/foto/hero.jpg" alt="" fill preload sizes="52vw" className="object-cover [clip-path:polygon(22%_0,100%_0,100%_100%,0_100%)]" />
-          </div>
-          <div className="mx-auto grid max-w-[75rem] gap-10 px-4 pb-12 pt-28 sm:px-6 lg:min-h-[min(100svh,860px)] lg:grid-cols-2 lg:items-center lg:pb-16">
+        <section className="bg-purple-600 text-white">
+          <div className="mx-auto grid max-w-[75rem] gap-10 px-4 pb-12 pt-28 sm:px-6 lg:min-h-[min(100svh,860px)] lg:grid-cols-2 lg:items-center lg:gap-16 lg:pb-16">
             <div>
               <h1 className="font-heading text-[clamp(3rem,8vw,5.5rem)] font-extrabold leading-[0.95] tracking-tight">
                 Butuh laptop? Sewa aja.
@@ -90,9 +73,7 @@ export default function Home() {
                 <HargaCepat />
               </div>
             </div>
-            <div className="relative -mx-4 -mb-12 aspect-[4/3] sm:-mx-6 lg:hidden">
-              <Image src="/foto/hero.jpg" alt="Belajar di meja dengan laptop dan buku" fill sizes="100vw" className="object-cover" />
-            </div>
+            <SlideHero />
           </div>
         </section>
 
@@ -102,6 +83,22 @@ export default function Home() {
             <h2 className="font-heading text-4xl font-bold tracking-tight sm:text-5xl">Laptopnya mau dipakai buat apa?</h2>
             <PilihanPaket />
           </div>
+        </section>
+
+        {/* TESTIMONI */}
+        <section id="testimoni" className="scroll-mt-16 bg-purple-950 py-20 text-white lg:py-28">
+          <div className="mx-auto flex max-w-[75rem] flex-col gap-8 px-4 sm:px-6 md:flex-row md:items-end md:justify-between">
+            <div>
+              <h2 className="max-w-3xl font-heading text-4xl font-bold tracking-tight sm:text-6xl">Buat ujian, kerja, sampai nobar</h2>
+              <p className="mt-4 max-w-xl text-lg text-purple-200">
+                Ada yang sewa satu, ada yang langsung tujuh. Ini sebagian penyewa kami.
+              </p>
+            </div>
+            <Link href="/booking" className="inline-flex h-13 shrink-0 items-center gap-2 self-start rounded-xl bg-yellow-300 px-6 font-semibold text-purple-950 transition-colors hover:bg-white md:self-auto">
+              Giliran kamu, sewa sekarang <ArrowRight className="h-4 w-4" />
+            </Link>
+          </div>
+          <SlideTestimoni />
         </section>
 
         {/* CARA SEWA */}
@@ -126,22 +123,6 @@ export default function Home() {
               ))}
             </ol>
           </div>
-        </section>
-
-        {/* TESTIMONI */}
-        <section id="testimoni" className="scroll-mt-16 bg-purple-950 py-20 text-white lg:py-28">
-          <div className="mx-auto flex max-w-[75rem] flex-col gap-6 px-4 sm:px-6 md:flex-row md:items-end md:justify-between">
-            <div>
-              <h2 className="font-heading text-4xl font-bold tracking-tight sm:text-5xl">Kata yang sudah sewa</h2>
-              <p className="mt-4 text-purple-200">
-                {testimoni.length > 0 ? "Ketuk untuk memperbesar." : "Cerita penyewa kami kumpulkan di highlight Instagram."}
-              </p>
-            </div>
-            <a href={INSTAGRAM} target="_blank" rel="noopener noreferrer" className="inline-flex h-13 items-center justify-center gap-2 self-start rounded-xl bg-white px-6 font-semibold text-purple-950 transition-colors hover:bg-yellow-300 md:self-auto">
-              Lihat di Instagram <ArrowRight className="h-4 w-4" />
-            </a>
-          </div>
-          {testimoni.length > 0 && <GaleriTestimoni gambar={testimoni} />}
         </section>
 
         {/* INSTANSI */}
