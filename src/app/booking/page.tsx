@@ -9,7 +9,7 @@ import Navbar from "@/components/Navbar";
 import {
   KATEGORI_INFO, KATEGORI_LIST, DURASI_OPTIONS, JAM_OPTIONS, hitungHarga, formatRupiah,
   formatTanggal, formatTanggalShort, hitungTanggalKembali, tanggalISO, JAMINAN_OPTIONS,
-  WA_NUMBER, OUTLET_AREA, buatPesanWA, PROFESI, UANG_BOOKING
+  WA_NUMBER, OUTLET_AREA, buatPesanWA, PROFESI, UANG_BOOKING, JUMLAH_MAKS
 } from "@/lib/pricing";
 import type { Kategori } from "@/lib/pricing";
 import {
@@ -24,6 +24,7 @@ interface BookingData {
   tanggalAmbil: Date | null;
   jamAmbil: string;
   durasi: number;
+  jumlah: number;
   nama: string;
   noHp: string;
   usernameIg: string;
@@ -97,6 +98,8 @@ function StepIndicator({ current, total }: { current: number; total: number }) {
   );
 }
 
+const WA_BANYAK = `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(`Halo Admin Teman Laptop, saya mau sewa ${JUMLAH_MAKS + 1} laptop atau lebih`)}`;
+
 // ── STEP 1: Pilih Kategori ─────────────────────────────────────
 function Step1({ data, setData }: { data: BookingData; setData: (d: BookingData) => void }) {
   return (
@@ -162,6 +165,43 @@ function Step1({ data, setData }: { data: BookingData; setData: (d: BookingData)
             </button>
           );
         })}
+      </div>
+
+      {/* Jumlah laptop */}
+      <div className="mt-2 flex flex-col gap-2">
+        <p id="label-jumlah" className="text-sm font-semibold text-purple-800">Butuh berapa laptop?</p>
+        <div role="group" aria-labelledby="label-jumlah" className="grid grid-cols-5 gap-2">
+          {Array.from({ length: JUMLAH_MAKS }, (_, i) => i + 1).map((n) => (
+            <button
+              key={n}
+              type="button"
+              aria-pressed={data.jumlah === n}
+              aria-label={`${n} laptop`}
+              onClick={() => setData({ ...data, jumlah: n })}
+              className={`h-12 rounded-xl text-lg font-bold transition-all cursor-pointer border-2 ${
+                data.jumlah === n
+                  ? "bg-purple-600 text-white border-purple-600 shadow-md"
+                  : "bg-white text-purple-700 border-purple-100 hover:border-purple-300"
+              }`}
+            >
+              {n}
+            </button>
+          ))}
+          <a
+            href={WA_BANYAK}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label={`Lebih dari ${JUMLAH_MAKS} laptop, chat admin`}
+            className="grid h-12 place-items-center rounded-xl border-2 border-green-300 bg-green-50 text-lg font-bold text-green-700 transition-colors hover:bg-green-100"
+          >
+            {JUMLAH_MAKS + 1}+
+          </a>
+        </div>
+        <p className="text-xs text-purple-500">
+          {data.jumlah > 1
+            ? "Sewa lebih dari 1? Chat admin dulu untuk memastikan unitnya cukup sebelum bayar."
+            : `Butuh ${JUMLAH_MAKS + 1} laptop atau lebih? Ketuk ${JUMLAH_MAKS + 1}+ untuk chat admin.`}
+        </p>
       </div>
     </div>
   );
@@ -304,8 +344,8 @@ function Step2({ data, setData }: { data: BookingData; setData: (d: BookingData)
 function Step3({ data, setData }: { data: BookingData; setData: (d: BookingData) => void }) {
   if (!data.kategori || !data.tanggalAmbil) return null;
   const info = KATEGORI_INFO[data.kategori];
-  const total = hitungHarga(data.kategori, data.durasi);
-  const dp = UANG_BOOKING;
+  const total = hitungHarga(data.kategori, data.durasi) * data.jumlah;
+  const dp = UANG_BOOKING * data.jumlah;
   const isPromo = data.durasi === 3;
   const tanggalKembali = hitungTanggalKembali(data.tanggalAmbil, data.jamAmbil, data.durasi);
 
@@ -323,7 +363,7 @@ function Step3({ data, setData }: { data: BookingData; setData: (d: BookingData)
             {data.kategori === "macbook" ? <Monitor className="w-6 h-6" /> : <Laptop className="w-6 h-6" />}
           </div>
           <div>
-            <p className="font-bold text-lg">{info.label}</p>
+            <p className="font-bold text-lg">{data.jumlah} {info.label}</p>
             <p className="text-purple-200 text-xs">{info.spek}</p>
           </div>
         </div>
@@ -370,6 +410,9 @@ function Step3({ data, setData }: { data: BookingData; setData: (d: BookingData)
           )}
         </div>
         <p className="text-3xl font-extrabold text-purple-900">{formatRupiah(total)}</p>
+        {data.jumlah > 1 && (
+          <p className="text-purple-700 text-sm mt-1">{data.jumlah} laptop × {formatRupiah(total / data.jumlah)}</p>
+        )}
         <p className="text-purple-500 text-xs mt-1">Bayar via QRIS setelah invoice dibuat</p>
       </div>
 
@@ -415,7 +458,7 @@ function Step3({ data, setData }: { data: BookingData; setData: (d: BookingData)
                 <p className="font-bold text-purple-900">Bayar Uang Booking Dulu</p>
                 <span className="bg-green-100 text-green-700 text-xs font-bold px-2 py-0.5 rounded-full">PALING RINGAN</span>
               </div>
-              <p className="text-purple-500 text-xs mt-0.5">Memotong total sewa. Sisanya lunas saat ambil laptop.</p>
+              <p className="text-purple-500 text-xs mt-0.5">{formatRupiah(UANG_BOOKING)} per laptop, memotong total sewa. Sisanya lunas saat ambil.</p>
               <div className="mt-1 flex items-baseline gap-2 flex-wrap">
                 <p className="text-green-700 font-extrabold text-lg">{formatRupiah(dp)}</p>
                 <p className="text-purple-500 text-xs">sisa {formatRupiah(total - dp)} saat ambil</p>
@@ -782,8 +825,8 @@ function Step6({ data }: { data: BookingData }) {
   if (!data.kategori || !data.tanggalAmbil) return null;
 
   const info = KATEGORI_INFO[data.kategori];
-  const total = hitungHarga(data.kategori, data.durasi);
-  const dp = UANG_BOOKING;
+  const total = hitungHarga(data.kategori, data.durasi) * data.jumlah;
+  const dp = UANG_BOOKING * data.jumlah;
   const isDP = data.metodeBayar === "dp";
   const bayarSekarang = isDP ? dp : total;
   const tanggalKembali = hitungTanggalKembali(data.tanggalAmbil, data.jamAmbil, data.durasi);
@@ -814,8 +857,8 @@ function Step6({ data }: { data: BookingData }) {
     try {
       let { error } = await supabase
         .from("orders")
-        .insert({ ...order, metode_bayar: data.metodeBayar, dp_bayar: isDP ? dp : null });
-      // PGRST204: kolom metode_bayar/dp_bayar belum ada di database. Order tetap harus masuk.
+        .insert({ ...order, jumlah: data.jumlah, metode_bayar: data.metodeBayar, dp_bayar: isDP ? dp : null });
+      // PGRST204: kolom jumlah/metode_bayar/dp_bayar belum ada di database. Order tetap harus masuk.
       if (error?.code === "PGRST204") ({ error } = await supabase.from("orders").insert(order));
       // 23505: ID sudah ada, berarti percobaan sebelumnya sebenarnya berhasil.
       if (error && error.code !== "23505") throw error;
@@ -848,6 +891,7 @@ function Step6({ data }: { data: BookingData }) {
     const url = `https://wa.me/${WA_NUMBER}?text=${buatPesanWA({
       nama: data.nama,
       kategori: info.label,
+      jumlah: data.jumlah,
       durasi: data.durasi,
       tanggalAmbil: formatTanggalShort(data.tanggalAmbil!),
       jamAmbil: data.jamAmbil,
@@ -928,7 +972,7 @@ function Step6({ data }: { data: BookingData }) {
         doc.text(label + ":", margin, y);
         doc.setFont("helvetica", "normal");
         doc.text(value, margin + 48, y);
-        y += 6;
+        y += 5.2;
       };
 
       // ── Data Penyewa ─────────────────────────────────────────
@@ -946,7 +990,7 @@ function Step6({ data }: { data: BookingData }) {
       doc.setFont("helvetica", "normal");
       const alamatLines = doc.splitTextToSize(data.alamat, contentW - 48);
       doc.text(alamatLines, margin + 48, y);
-      y += Math.max(alamatLines.length * 5, 5) + 4;
+      y += alamatLines.length * 4 + 2;
 
       doc.setLineWidth(0.2);
       doc.setDrawColor(200, 190, 230);
@@ -957,11 +1001,12 @@ function Step6({ data }: { data: BookingData }) {
       doc.setDrawColor(109, 40, 217);
       addSection("DETAIL SEWA");
       addLine("Kategori", info.label + " (" + info.spek + ")");
+      addLine("Jumlah", data.jumlah + " laptop (" + formatRupiah(total / data.jumlah) + " per laptop)");
       addLine("Durasi", data.durasi + " hari");
       addLine("Tanggal Ambil", formatTanggalShort(data.tanggalAmbil!) + " pukul " + data.jamAmbil + " WIB");
       addLine("Tanggal Kembali", formatTanggalShort(tanggalKembali.tanggal) + " pukul " + tanggalKembali.jam + " WIB");
       addLine("Lokasi Ambil", OUTLET_AREA + " (ambil & kembalikan sendiri)");
-      addLine("Bundling", "Laptop + Charger + Tas Laptop");
+      addLine("Bundling", "Laptop + Charger + Tas Laptop" + (data.jumlah > 1 ? " (masing-masing " + data.jumlah + ")" : ""));
       addLine("Denda Telat", "Rp10.000/jam");
       y += 1;
 
@@ -990,12 +1035,9 @@ function Step6({ data }: { data: BookingData }) {
       addSection("DOKUMEN JAMINAN");
       doc.setFontSize(9);
       doc.setFont("helvetica", "normal");
-      data.jaminan.forEach((j) => {
-        const label = JAMINAN_OPTIONS.find((opt) => opt.id === j)?.label ?? j;
-        doc.text("• " + label + " a/n " + data.nama, margin + 4, y);
-        y += 5;
-      });
-      y += 3;
+      const jaminan = data.jaminan.map((j) => JAMINAN_OPTIONS.find((opt) => opt.id === j)?.label ?? j);
+      doc.text(jaminan.join(", ") + " a/n " + data.nama, margin, y);
+      y += 7;
 
       // ── Ketentuan ────────────────────────────────────────────
       addSection("KETENTUAN");
@@ -1005,18 +1047,23 @@ function Step6({ data }: { data: BookingData }) {
         "3. Laptop hilang wajib diganti laptop spesifikasi setara harga pasaran.",
         "4. Tidak dapat dihubungi 1x24 jam = lapor kepolisian.",
         "5. No refund setelah pembayaran dikonfirmasi.",
-        ...(isDP ? [`6. Uang booking ${formatRupiah(dp)} per laptop memotong total sewa. Sisanya lunas saat ambil. Jika batal, uang booking hangus. Ganti tanggal maksimal 1 kali, kabari paling lambat H-1, selama unit tersedia.`] : []),
+        ...(isDP ? [`6. Uang booking ${formatRupiah(UANG_BOOKING)} per laptop memotong total sewa. Sisanya lunas saat ambil. Jika batal, uang booking hangus. Ganti tanggal maksimal 1 kali, kabari paling lambat H-1, selama unit tersedia.`] : []),
       ];
       doc.setFont("helvetica", "normal");
       doc.setFontSize(8.5);
       ketentuan.forEach((k) => {
         const lines = doc.splitTextToSize(k, contentW);
         doc.text(lines, margin, y);
-        y += lines.length * 4.5 + 1.5;
+        y += lines.length * 4 + 1;
       });
       y += 5;
 
       // ── TTD ──────────────────────────────────────────────────
+      // Blok tanda tangan setinggi 45 mm tidak boleh terpotong di ujung kertas.
+      if (y + 45 > 290) {
+        doc.addPage();
+        y = 20;
+      }
       doc.setFontSize(9);
       doc.setFont("helvetica", "normal");
       doc.text("Bandar Lampung, " + formatTanggalShort(new Date()), margin, y);
@@ -1070,7 +1117,7 @@ function Step6({ data }: { data: BookingData }) {
           </div>
           <div className="flex justify-between text-sm">
             <span className="text-purple-500">Laptop</span>
-            <span className="font-semibold text-purple-900">{info.label}</span>
+            <span className="font-semibold text-purple-900">{data.jumlah} {info.label}</span>
           </div>
           <div className="flex justify-between text-sm">
             <span className="text-purple-500">Durasi</span>
@@ -1187,6 +1234,7 @@ function BookingForm() {
     tanggalAmbil: null,
     jamAmbil: "",
     durasi: durasiAwal,
+    jumlah: 1,
     nama: "",
     noHp: "",
     usernameIg: "",

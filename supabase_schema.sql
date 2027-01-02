@@ -31,6 +31,7 @@ CREATE TABLE IF NOT EXISTS orders (
 -- Metode bayar & DP (aman dijalankan ulang di database lama)
 ALTER TABLE orders ADD COLUMN IF NOT EXISTS metode_bayar text NOT NULL DEFAULT 'full';  -- full | dp
 ALTER TABLE orders ADD COLUMN IF NOT EXISTS dp_bayar int;
+ALTER TABLE orders ADD COLUMN IF NOT EXISTS jumlah int NOT NULL DEFAULT 1;  -- jumlah laptop
 
 -- 2. Tabel Blacklist
 CREATE TABLE IF NOT EXISTS blacklist (

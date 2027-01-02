@@ -20,6 +20,7 @@ interface OrderDraft {
   tanggalAmbil: string;
   jamAmbil: string;
   durasi: number;
+  jumlah?: number; // kosong di order lama
   jaminan: string[];
   ttdBase64: string;
   total: number;
@@ -126,6 +127,7 @@ export default function InvoicePage() {
       y += 6;
 
       addLine("Kategori", info.label + " (" + info.spek + ")");
+      addLine("Jumlah", (order.jumlah ?? 1) + " laptop");
       addLine("Durasi", order.durasi + " hari");
       addLine("Tanggal Ambil", formatTanggalShort(tanggalAmbil) + " pukul " + order.jamAmbil + " WIB");
       addLine("Bundling", "Laptop + Charger + Tas Laptop");
@@ -179,6 +181,7 @@ export default function InvoicePage() {
   const pesanWA = buatPesanWA({
     nama: order.nama,
     kategori: info.label,
+    jumlah: order.jumlah ?? 1,
     durasi: order.durasi,
     tanggalAmbil: formatTanggalShort(tanggalAmbil),
     jamAmbil: order.jamAmbil,
@@ -217,6 +220,7 @@ export default function InvoicePage() {
                 ["Penyewa", order.nama],
                 ["No. HP", order.noHp],
                 ["Laptop", info.label],
+                ["Jumlah", `${order.jumlah ?? 1} laptop`],
                 ["Durasi", `${order.durasi} hari`],
                 ["Tanggal Ambil", `${formatTanggalShort(tanggalAmbil)} · ${order.jamAmbil} WIB`],
                 ["Jaminan", order.jaminan.map((j) => JAMINAN_OPTIONS.find((o) => o.id === j)?.label ?? j).join(", ")],

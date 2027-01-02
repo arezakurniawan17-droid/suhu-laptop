@@ -113,6 +113,9 @@ export function formatTanggalShort(date: Date): string {
 // Uang booking per laptop, memotong total sewa. Sisanya lunas saat ambil.
 export const UANG_BOOKING = 50000;
 
+// Paling banyak laptop per booking di web. Lebih dari ini diarahkan chat admin.
+export const JUMLAH_MAKS = 4;
+
 // Pilihan profesi di form booking. `tanya` jadi label kolom di bawahnya.
 export const PROFESI = [
   { nama: "Pelajar", tanya: "Nama sekolah", contoh: "Misal: SMA Negeri 1 Bandar Lampung" },
@@ -142,6 +145,7 @@ export const OUTLET_MAPS_EMBED = `https://www.google.com/maps?q=${OUTLET_TITIK}&
 export function buatPesanWA(data: {
   nama: string;
   kategori: string;
+  jumlah: number;
   durasi: number;
   tanggalAmbil: string;
   jamAmbil: string;
@@ -183,6 +187,7 @@ Jaminan   : ${d.jaminan.map((j) => JAMINAN_OPTIONS.find((o) => o.id === j)?.labe
 
 Nama      : ${data.nama}
 Kategori  : ${data.kategori}
+Jumlah    : ${data.jumlah} laptop
 Durasi    : ${data.durasi} hari
 Tgl ambil : ${data.tanggalAmbil} pukul ${data.jamAmbil} WIB${kembaliLine}
 ${bayarLine}${dataPenyewa}
