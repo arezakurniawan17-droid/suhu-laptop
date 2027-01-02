@@ -117,8 +117,7 @@ export const PROFESI = [
   { nama: "Karyawan", tanya: "Nama tempat kerja", contoh: "Misal: PT ABC" },
   { nama: "Guru / Dosen", tanya: "Nama sekolah atau kampus", contoh: "Misal: SMP Negeri 2 Bandar Lampung" },
   { nama: "Wirausaha / Freelancer", tanya: "Nama atau bidang usaha", contoh: "Misal: Desain grafis" },
-  { nama: "Pencari kerja", tanya: "Tes atau melamar di mana?", contoh: "Misal: Tes CPNS, interview online PT ABC" },
-  { nama: "Lainnya", tanya: "Laptopnya buat keperluan apa?", contoh: "Misal: Acara keluarga" },
+  { nama: "Lainnya", tanya: "Laptopnya buat keperluan apa?", contoh: "Misal: Tes kerja, acara keluarga" },
 ];
 
 export const JAMINAN_OPTIONS = [

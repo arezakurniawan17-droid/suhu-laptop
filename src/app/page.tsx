@@ -20,7 +20,7 @@ const FAQS = [
   },
   {
     q: "Laptop apa saja yang tersedia?",
-    a: "Saat ini tersedia Laptop Standar (Intel i3 / i5) untuk siswa, mahasiswa, karyawan, dan yang mau tes kerja. Unit i3 atau i5 serta merk menyesuaikan ketersediaan. Laptop Gaming (i7) dan MacBook sedang full rent.",
+    a: "Saat ini tersedia Laptop Standar (Intel i3 / i5) untuk siswa, mahasiswa, dan karyawan. Unit i3 atau i5 serta merk menyesuaikan ketersediaan. Laptop Gaming (i7) dan MacBook sedang full rent.",
   },
   {
     q: "Apa saja yang sudah termasuk dalam paket sewa?",
