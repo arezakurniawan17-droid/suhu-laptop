@@ -1,6 +1,6 @@
 import Link from "next/link";
 import Navbar from "@/components/Navbar";
-import { OUTLET_AREA } from "@/lib/pricing";
+import { OUTLET_AREA, UANG_BOOKING, formatRupiah } from "@/lib/pricing";
 import {
   Shield, Clock, Package, AlertCircle, CreditCard, Lock,
   Scale, Laptop, ArrowLeft
@@ -63,10 +63,12 @@ const SECTIONS = [
     icon: CreditCard,
     title: "6. Pembayaran",
     items: [
-      "Pembayaran dilakukan via QRIS sebelum pengambilan laptop.",
+      "Pembayaran via QRIS: bayar lunas di awal, atau bayar uang booking dulu.",
+      `Uang booking ${formatRupiah(UANG_BOOKING)} per laptop dan memotong total sewa. Sisanya lunas saat ambil, sebelum laptop diserahkan.`,
       "Bukti bayar wajib dikirim ke WhatsApp admin: 082182702569.",
       "Tidak ada refund setelah pembayaran dikonfirmasi.",
-      "Pembatalan sepihak setelah pembayaran = pembayaran hangus.",
+      "Pembatalan sepihak setelah pembayaran = uang yang sudah dibayar hangus, termasuk uang booking.",
+      "Ganti tanggal boleh 1 kali, kabari admin paling lambat sehari sebelum pengambilan, selama unit tersedia.",
     ],
   },
   {

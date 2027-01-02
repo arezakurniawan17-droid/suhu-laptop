@@ -110,6 +110,9 @@ export function formatTanggalShort(date: Date): string {
   }).format(date);
 }
 
+// Uang booking per laptop, memotong total sewa. Sisanya lunas saat ambil.
+export const UANG_BOOKING = 50000;
+
 // Pilihan profesi di form booking. `tanya` jadi label kolom di bawahnya.
 export const PROFESI = [
   { nama: "Pelajar", tanya: "Nama sekolah", contoh: "Misal: SMA Negeri 1 Bandar Lampung" },
@@ -159,7 +162,7 @@ export function buatPesanWA(data: {
 }): string {
   const isDP = data.metodeBayar === "dp" && data.dpBayar !== undefined;
   const bayarLine = isDP
-    ? `DP Dibayar : ${formatRupiah(data.dpBayar!)} (50%)\nPelunasan  : ${formatRupiah(data.total - data.dpBayar!)} (dibayar di tempat saat ambil)`
+    ? `Total      : ${formatRupiah(data.total)}\nBooking    : ${formatRupiah(data.dpBayar!)} (sudah dibayar)\nSisa       : ${formatRupiah(data.total - data.dpBayar!)} (lunas saat ambil)`
     : `Total      : ${formatRupiah(data.total)}`;
 
   const d = data.detail;
@@ -176,7 +179,7 @@ Alamat    : ${d.alamat}
 Jaminan   : ${d.jaminan.map((j) => JAMINAN_OPTIONS.find((o) => o.id === j)?.label ?? j).join(", ")}`
     : "";
 
-  const msg = `Halo Admin Teman Laptop, saya sudah melakukan ${isDP ? "pembayaran DP" : "pembayaran"} sewa laptop.
+  const msg = `Halo Admin Teman Laptop, saya sudah melakukan ${isDP ? "pembayaran uang booking" : "pembayaran"} sewa laptop.
 
 Nama      : ${data.nama}
 Kategori  : ${data.kategori}
@@ -184,7 +187,7 @@ Durasi    : ${data.durasi} hari
 Tgl ambil : ${data.tanggalAmbil} pukul ${data.jamAmbil} WIB${kembaliLine}
 ${bayarLine}${dataPenyewa}
 
-(Lampirkan screenshot bukti transfer${isDP ? " DP" : ""} dan PDF surat perjanjian)${
+(Lampirkan screenshot bukti transfer${isDP ? " uang booking" : ""} dan PDF surat perjanjian)${
     data.tersimpan === false ? "\n\nCatatan: order ini belum masuk sistem, mohon dicatat manual." : ""
   }`;
   return encodeURIComponent(msg);

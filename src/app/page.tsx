@@ -8,7 +8,7 @@ import HargaCepat from "@/components/home/HargaCepat";
 import PilihanPaket from "@/components/home/PilihanPaket";
 import SlideHero from "@/components/home/SlideHero";
 import SlideTestimoni from "@/components/home/SlideTestimoni";
-import { OUTLET_AREA, OUTLET_MAPS, OUTLET_MAPS_EMBED, WA_NUMBER } from "@/lib/pricing";
+import { OUTLET_AREA, OUTLET_MAPS, OUTLET_MAPS_EMBED, UANG_BOOKING, WA_NUMBER, formatRupiah } from "@/lib/pricing";
 
 const INSTAGRAM = "https://www.instagram.com/temanlaptop.lampung/";
 const WA_INSTANSI = `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent("Halo Admin Teman Laptop, saya ingin tanya tentang sewa laptop untuk instansi")}`;
@@ -32,7 +32,11 @@ const FAQS = [
   },
   {
     q: "Bagaimana cara membayar?",
-    a: "Pembayaran via QRIS (scan di halaman invoice). Setelah transfer, kirim bukti bayar ke WhatsApp admin. Laptop baru bisa diambil setelah pembayaran dikonfirmasi.",
+    a: `Via QRIS di akhir booking. Bisa langsung lunas, atau bayar uang booking ${formatRupiah(UANG_BOOKING)} per laptop dulu. Uang booking memotong total sewa, dan sisanya lunas saat ambil. Setelah transfer, kirim bukti bayar ke WhatsApp admin.`,
+  },
+  {
+    q: "Kalau batal atau mau ganti tanggal?",
+    a: "Kalau batal, uang booking hangus. Ganti tanggal boleh 1 kali, asal kabari admin paling lambat sehari sebelum pengambilan dan unitnya masih tersedia.",
   },
   {
     q: "Berapa denda jika terlambat mengembalikan?",
@@ -52,7 +56,7 @@ const CARA_SEWA = [
   { label: "Pilih laptop", desc: "Pilih paket yang sesuai dengan kebutuhanmu." },
   { label: "Atur jadwal", desc: "Tentukan tanggal, jam ambil, dan durasi sewa 1–7 hari." },
   { label: "Isi data", desc: "Lengkapi data diri dan pilih minimal 2 dokumen jaminan." },
-  { label: "Bayar QRIS", desc: "Tanda tangan digital, lalu bayar lunas atau DP 50%." },
+  { label: "Bayar QRIS", desc: `Tanda tangan digital, lalu bayar lunas atau uang booking ${formatRupiah(UANG_BOOKING)}.` },
   { label: "Ambil laptop", desc: `Ambil sendiri di lokasi kami, ${OUTLET_AREA}. Bawa dokumen jaminan asli.` },
 ];
 
