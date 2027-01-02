@@ -33,7 +33,7 @@ export default function SlideTestimoni() {
     pengamat.observe(el);
     const timer = setInterval(() => {
       if (terlihat && !disentuh.current && !document.hidden) geser(1);
-    }, 4000);
+    }, 3000);
     return () => {
       clearInterval(timer);
       pengamat.disconnect();
@@ -49,9 +49,7 @@ export default function SlideTestimoni() {
         ref={baris}
         tabIndex={0}
         aria-label="Foto penyewa, geser untuk melihat lainnya"
-        onMouseEnter={tahan}
-        onMouseLeave={lepas}
-        onFocus={tahan}
+        onFocus={(e) => e.currentTarget.matches(":focus-visible") && tahan()}
         onBlur={lepas}
         onTouchStart={tahan}
         onTouchEnd={lepas}
