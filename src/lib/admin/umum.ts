@@ -30,6 +30,8 @@ export interface Sewa {
   total: number;
   rencana_bayar: "lunas" | "booking";
   status: Status;
+  /** false: sudah tanda tangan di website, tapi belum menekan tombol WhatsApp. */
+  lanjut_wa: boolean;
   catatan: string;
   dibayar: number;
 }

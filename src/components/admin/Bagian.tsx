@@ -24,7 +24,7 @@ export function alasan(s: Sewa): string {
   const ambil = selisihHari(s.tanggal_ambil, hariIni());
   const kembali = selisihHari(s.tanggal_kembali, hariIni());
   const kapan = (n: number) => (n === 0 ? "hari ini" : n === 1 ? "besok" : `${-n} hari lalu`);
-  if (s.status === "baru") return "Booking baru, cek pembayarannya";
+  if (s.status === "baru") return s.lanjut_wa ? "Booking baru, cek pembayarannya" : "Sudah tanda tangan, belum lanjut ke WhatsApp";
   if (s.status === "dibooking") return ambil < 0 ? `Jadwal ambil ${kapan(ambil)}, belum diambil` : `Laptop diambil ${kapan(ambil)}`;
   if (s.status === "disewa") return kembali < 0 ? `Harusnya kembali ${kapan(kembali)}` : `Laptop kembali ${kapan(kembali)}`;
   return `Belum lunas, sisa ${formatRupiah(sisaBayar(s))}`;

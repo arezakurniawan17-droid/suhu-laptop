@@ -13,7 +13,10 @@ export default async function DetailSewa({ params }: PageProps<"/admin/sewa/[id]
   if (!data) notFound();
   const { sewa: s, kas } = data;
   const sisa = sisaBayar(s);
-  const wa = linkWA(s.no_hp);
+  const belumWA = s.status === "baru" && !s.lanjut_wa;
+  const wa = linkWA(s.no_hp, belumWA
+    ? `Halo Kak ${s.nama}, ini Teman Laptop. Kami lihat Kakak sudah isi booking ${s.jumlah} laptop untuk tanggal ${tglLengkap(s.tanggal_ambil)}. Jadi dilanjutkan, Kak? Kalau ada kendala, kami bantu ya.`
+    : "");
   const rincian: [string, string][] = [
     ["Laptop", `${s.jumlah} ${KATEGORI_INFO[s.kategori as Kategori]?.label ?? s.kategori}`],
     ["Diambil", `${tglLengkap(s.tanggal_ambil)}${s.jam_ambil ? `, ${s.jam_ambil} WIB` : ""}`],
@@ -41,11 +44,12 @@ export default async function DetailSewa({ params }: PageProps<"/admin/sewa/[id]
               <p className="mt-2 text-sm text-purple-950/65">Dibayar {formatRupiah(s.dibayar)} dari {formatRupiah(s.total)}</p>
             </>
           )}
+          {belumWA && <p className="mt-4 rounded-xl bg-amber-50 p-3.5 text-sm text-amber-900">Sudah tanda tangan di website, tapi belum menekan tombol WhatsApp. Coba chat duluan.</p>}
           <div className="mt-5 flex flex-col gap-2">
             {s.status !== "batal" && <TombolBayar sewa={s} utama={s.status === "baru" || (s.status === "selesai" && sisa > 0)} />}
             {s.status === "dibooking" && <TombolStatus id={s.id} ke="disewa" label="Laptop sudah diambil" utama tanya={sisa ? `Sisa ${formatRupiah(sisa)} belum tercatat lunas. Tetap tandai sudah diambil?` : undefined} />}
             {s.status === "disewa" && <TombolStatus id={s.id} ke="selesai" label="Laptop sudah kembali" utama tanya={sisa ? `Sisa ${formatRupiah(sisa)} belum tercatat lunas. Tetap tandai sudah kembali?` : undefined} />}
-            {wa && <a href={wa} target="_blank" rel="noopener noreferrer" className={tombolKedua}><MessageCircle className="h-5 w-5" /> Chat penyewa</a>}
+            {wa && <a href={wa} target="_blank" rel="noopener noreferrer" className={tombolKedua}><MessageCircle className="h-5 w-5" /> {belumWA ? "Tanya jadi atau tidak" : "Chat penyewa"}</a>}
             {(s.status === "baru" || s.status === "dibooking") && <TombolStatus id={s.id} ke="batal" label="Batalkan sewa" tanya={`Batalkan sewa ${s.nama}? Uang yang sudah tercatat masuk tidak ikut terhapus.`} />}
           </div>
           <h2 className="mt-6 border-t border-purple-100 pt-5 font-heading text-lg font-bold">Uang masuk</h2>

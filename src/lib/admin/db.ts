@@ -35,6 +35,7 @@ CREATE TABLE IF NOT EXISTS sewa (
   status          text NOT NULL CHECK (status IN ('baru', 'dibooking', 'disewa', 'selesai', 'batal')),
   catatan         text NOT NULL DEFAULT ''
 );
+ALTER TABLE sewa ADD COLUMN IF NOT EXISTS lanjut_wa boolean NOT NULL DEFAULT true;
 CREATE TABLE IF NOT EXISTS kas (
   id        uuid PRIMARY KEY DEFAULT gen_random_uuid(),
   dibuat    timestamptz NOT NULL DEFAULT now(),

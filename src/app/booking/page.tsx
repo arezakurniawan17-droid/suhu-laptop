@@ -806,12 +806,35 @@ function Step5({ data, setData }: { data: BookingData; setData: (d: BookingData)
             >
               Ketentuan Sewa Teman Laptop
             </Link>
-            , termasuk kebijakan denda, jaminan, dan pembayaran.
+            , termasuk kebijakan denda, jaminan, dan pembayaran. Data booking ini dikirim ke Teman Laptop saat invoice dibuat.
           </p>
         </button>
       </div>
     </div>
   );
+}
+
+// Dibatasi 6 detik: penyewa tetap harus sampai ke WhatsApp walau server sedang lambat.
+async function kirimBooking(data: BookingData, id: string, lanjutWA: boolean) {
+  return Promise.race([
+    simpanBooking({
+      id,
+      nama: data.nama,
+      noHp: data.noHp,
+      usernameIg: data.usernameIg,
+      instansi: `${data.profesi}, ${data.namaInstansi}`,
+      alamat: data.alamat,
+      noHpDarurat: data.noHpDarurat,
+      kategori: data.kategori!,
+      jumlah: data.jumlah,
+      durasi: data.durasi,
+      tanggalAmbil: tanggalISO(data.tanggalAmbil!),
+      jamAmbil: data.jamAmbil,
+      rencanaBayar: data.metodeBayar === "dp" ? "booking" : "lunas",
+      lanjutWA,
+    }).catch(() => "gagal" as const),
+    new Promise<"gagal">((selesai) => setTimeout(() => selesai("gagal"), 6000)),
+  ]);
 }
 
 // ── STEP 6: Invoice ────────────────────────────────────────────
@@ -820,6 +843,16 @@ function Step6({ data }: { data: BookingData }) {
   const [gagalSimpan, setGagalSimpan] = useState(false);
   const [orderId] = useState(() => crypto.randomUUID());
   const tersimpan = useRef(false);
+  const sudahDikirim = useRef(false);
+
+  // Langsung dicatat begitu tanda tangan selesai, supaya yang berhenti sebelum WhatsApp tetap diketahui admin.
+  useEffect(() => {
+    if (sudahDikirim.current) return;
+    sudahDikirim.current = true;
+    kirimBooking(data, orderId, false).then((hasil) => {
+      if (hasil === "tersimpan") tersimpan.current = true;
+    });
+  }, [data, orderId]);
 
   if (!data.kategori || !data.tanggalAmbil) return null;
 
@@ -830,36 +863,12 @@ function Step6({ data }: { data: BookingData }) {
   const bayarSekarang = isDP ? dp : total;
   const tanggalKembali = hitungTanggalKembali(data.tanggalAmbil, data.jamAmbil, data.durasi);
 
-  // Dibatasi 6 detik: penyewa tetap harus sampai ke WhatsApp walau server sedang lambat.
-  const simpanOrder = async (): Promise<boolean | undefined> => {
-    if (tersimpan.current) return true;
-    const hasil = await Promise.race([
-      simpanBooking({
-        id: orderId,
-        nama: data.nama,
-        noHp: data.noHp,
-        usernameIg: data.usernameIg,
-        instansi: `${data.profesi}, ${data.namaInstansi}`,
-        alamat: data.alamat,
-        noHpDarurat: data.noHpDarurat,
-        kategori: data.kategori!,
-        jumlah: data.jumlah,
-        durasi: data.durasi,
-        tanggalAmbil: tanggalISO(data.tanggalAmbil!),
-        jamAmbil: data.jamAmbil,
-        rencanaBayar: isDP ? "booking" : "lunas",
-      }).catch(() => "gagal" as const),
-      new Promise<"gagal">((selesai) => setTimeout(() => selesai("gagal"), 6000)),
-    ]);
-    tersimpan.current = hasil === "tersimpan";
-    return hasil === "nonaktif" ? undefined : tersimpan.current;
-  };
-
   const handleSaveAndWA = async () => {
     setLoading(true);
     // Dibuka sebelum menunggu server, supaya tidak diblokir sebagai popup.
     const tab = window.open("", "_blank");
-    const berhasil = await simpanOrder();
+    const hasil = await kirimBooking(data, orderId, true);
+    const berhasil = hasil === "nonaktif" ? undefined : hasil === "tersimpan" || tersimpan.current;
     setGagalSimpan(berhasil === false);
 
     try {
