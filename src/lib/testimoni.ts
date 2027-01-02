@@ -52,6 +52,13 @@ export const TESTIMONI: Testimoni[] = [
     posisi: "50% 50%",
   },
   {
+    src: "/testimoni/ayu.jpg",
+    alt: "Ms. Ayu memegang surat perjanjian, dengan tas laptop sewaan di pangkuan",
+    judul: "Sewa sehari juga bisa",
+    cerita: "Ms. Ayu, HP 430 G3",
+    posisi: "50% 50%",
+  },
+  {
     src: "/testimoni/riska.jpg",
     alt: "Kak Riska memegang laptop sewaan di tempat biliar",
     judul: "Nobar di tempat biliar",
@@ -78,6 +85,13 @@ export const TESTIMONI: Testimoni[] = [
     judul: "Dicoba dulu",
     cerita: "Keyboard dan layar dicek saat serah terima",
     posisi: "50% 60%",
+  },
+  {
+    src: "/testimoni/cek-unit.jpg",
+    alt: "Penyewa mencoba laptop sewaan di meja",
+    judul: "Cek dulu sampai yakin",
+    cerita: "Unit wajib dicek saat serah terima",
+    posisi: "100% 50%",
   },
   {
     src: "/testimoni/tas-hitam.jpg",
