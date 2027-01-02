@@ -1,7 +1,7 @@
 // Laptop 3D murni CSS: tanpa library, tanpa gambar. Ukuran diatur lewat font-size (lebar = 10em).
-export default function Laptop3D({ className = "", arah = 1, mulai = 0 }: { className?: string; arah?: 1 | -1; mulai?: number }) {
+export default function Laptop3D({ className = "", mulai = 0 }: { className?: string; mulai?: number }) {
   return (
-    <div aria-hidden="true" className={`laptop3d ${className}`} style={{ "--arah": arah, "--mulai": `${mulai}s` } as React.CSSProperties}>
+    <div aria-hidden="true" className={`laptop3d ${className}`} style={{ "--mulai": `${mulai}s` } as React.CSSProperties}>
       <div className="laptop3d-badan">
         <div className="laptop3d-tutup">
           <div className="laptop3d-punggung" />

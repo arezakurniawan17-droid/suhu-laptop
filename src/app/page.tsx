@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, MapPin, MessageCircle, Plus } from "lucide-react";
+import Ikon3D from "@/components/Ikon3D";
 import Laptop3D from "@/components/Laptop3D";
 import Navbar from "@/components/Navbar";
 import HargaCepat from "@/components/home/HargaCepat";
@@ -72,7 +73,7 @@ export default function Home() {
               </p>
               <div className="relative mt-10 max-w-md">
                 <HargaCepat />
-                <Laptop3D arah={-1} className="absolute! -right-1 -top-[4.4em] text-[9px] sm:-right-8 sm:text-[11px]" />
+                <Ikon3D jenis="kalender" className="absolute! -top-[4.6em] right-1 text-[10px] sm:-right-8 sm:text-[13px]" />
               </div>
             </div>
             <div className="relative">
@@ -91,7 +92,8 @@ export default function Home() {
         </section>
 
         {/* TESTIMONI */}
-        <section id="testimoni" className="scroll-mt-16 bg-purple-950 py-20 text-white lg:py-28">
+        <section id="testimoni" className="relative scroll-mt-16 bg-purple-950 py-20 text-white lg:py-28">
+          <Ikon3D jenis="chat" mulai={-2} className="absolute! -top-[4em] right-6 text-[12px] lg:right-[max(1.5rem,calc((100vw-72rem)/2))] lg:text-[17px]" />
           <div className="mx-auto flex max-w-[75rem] flex-col gap-8 px-4 sm:px-6 md:flex-row md:items-end md:justify-between">
             <div>
               <h2 className="max-w-3xl font-heading text-4xl font-bold tracking-tight sm:text-6xl">Buat ujian, kerja, sampai nobar</h2>
@@ -142,7 +144,7 @@ export default function Home() {
               <MessageCircle className="h-5 w-5" /> Chat untuk instansi
             </a>
           </div>
-          <Laptop3D mulai={-5} className="absolute! bottom-6 right-4 text-[9px] lg:bottom-6 lg:right-8 lg:text-[13px]" />
+          <Ikon3D jenis="tas" mulai={-5} className="absolute! bottom-8 right-5 text-[10px] lg:right-10 lg:text-[16px]" />
         </section>
 
         {/* FAQ */}
